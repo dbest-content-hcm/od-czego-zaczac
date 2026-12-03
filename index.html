@@ -128,16 +128,16 @@ footer{margin-top:50px;color:var(--dim);font-size:14px;font-family:'Share Tech M
   <main id="app">
     <section id="intro">
       <h1>Od czego zacząć <span>kurs HCM</span></h1>
-      <p class="lead">Kurs ma ponad 50 lekcji i ciągle rośnie. Odpowiedz na kilkanaście pytań, a dostaniesz 2–3 lekcje na start, szybkie wygrane i plik, z którego Claude zrobi Twój plan kursu.</p>
+      <p class="lead">Kurs ma ponad 50 lekcji i ciągle rośnie. Oglądasz po kolei? Odpadniesz przed pierwszym efektem. Odpowiedz na kilkanaście pytań, a dostaniesz plan na start i plik, z którego Claude zrobi Twoją roadmapę kursu.</p>
       <div class="box r-a2 r-cyan">
         <h3>Co dostaniesz na końcu</h3>
         <ul class="plain">
-          <li>lekcje na start, każdą z jednym zdaniem, dlaczego właśnie dla Ciebie,</li>
+          <li>2–3 lekcje na start, każdą z jednym zdaniem, dlaczego właśnie Ty,</li>
           <li>szybkie wygrane, czyli robotę na jeden dzień z gotowcami z kursu,</li>
-          <li>listę tego, co możesz na razie pominąć,</li>
-          <li>plik <code>.md</code> do wrzucenia Claude'owi. Claude zapisze z niego Twój profil i roadmapę, a w kolejnych sesjach będzie wiedział, na którym etapie kursu jesteś.</li>
+          <li>listę tego, co możesz na razie odpuścić,</li>
+          <li>plik <code>.md</code> dla Claude'a. Claude zapisze z niego Twój profil i roadmapę, a w kolejnych sesjach będzie wiedział, na którym etapie kursu jesteś.</li>
         </ul>
-        <p class="note">Zajmie Ci to 5–8 minut. Odpowiedzi nigdzie nie wysyłam: zostają w Twojej przeglądarce i w pliku, który sam pobierzesz.</p>
+        <p class="note">Prawie wszystko klikasz, do wpisania są dwa krótkie pola. Odpowiedzi nigdzie nie wysyłam: zostają w Twojej przeglądarce i w pliku, który pobierasz u siebie.</p>
       </div>
       <div class="nav"><span></span><button class="btn" id="start">Zaczynam test</button></div>
       <p class="note" id="resume-note"></p>
@@ -595,11 +595,11 @@ function showResult(){
       <p class="need"><b>Warunek:</b> ${esc(sp.warunek)}</p>
       ${o.k.gotowiec && o.k.gotowiec!=="brak"?`<p class="need"><b>Gotowiec:</b> <code>${esc(o.k.gotowiec)}</code></p>`:""}</article>`; }).join("")
     : `<p>Żadna szybka wygrana nie pasuje jeszcze do tego, co masz. ${NIE_MA_CC(A)?"Pierwsza przyjdzie po instalacji Claude Code z lekcji „Pierwsza najważniejsza lekcja”.":(!mam(A,"wp")&&!mam(A,"gsc")?"Pierwszą otworzy podpięcie strony albo Search Console do Claude'a.":"")}</p>`;
-  const etapy = R.etapy.map((e,i)=>{ const o = dominujacy(e); return `<div class="stage r-b"><h3>Etap ${i+2} – ${esc(OBS_ETAP[o]||"kolejne lekcje")}</h3>
+  const NE = nazwyEtapow(R.etapy); const etapy = R.etapy.map((e,i)=>{ const o = NE[i]; return `<div class="stage r-b"><h3>Etap ${i+2} – ${esc(OBS_ETAP[o]||"kolejne lekcje")}</h3>
     <p class="note">${esc(zdanieEtapu(e,A,i))}</p><ul>${e.map(o=>`<li><a href="${KURS+o.k.id}" target="_blank" rel="noopener noreferrer">${esc(o.k.tytul)}</a> <span class="mono" style="color:var(--dim)">(${esc(o.k.modul)}, ${esc(o.k.czas)})</span>${esc(najpierw(o.k,A,R))}</li>`).join("")}</ul></div>`; }).join("");
   el.innerHTML = `
     <h1>Twój plan <span>na start</span></h1>
-    <p class="lead">Poziom: <b>${esc(R.lvl.p)}</b>, bo ${esc(R.lvl.why)}. To Twoja deklaracja: Claude sprawdzi ją w plikach, kiedy wrzucisz mu raport.</p>
+    <p class="lead">Poziom: <b>${esc(R.lvl.p)}</b>, bo ${esc(R.lvl.why)}. Tak deklarujesz. Claude sprawdzi to w plikach, kiedy wrzucisz mu raport.</p>
     ${R.bezAuto?`<div class="box r-b"><b>Ograniczenie:</b> każdy tekst czyta ekspert przed publikacją, więc automatycznej publikacji nie ma w szybkich wygranych.</div>`:""}
     <div class="sec"><h2><span class="mono">01</span>Zacznij od</h2><p class="sum">Razem ${min} minut nagrań</p>${R.start.map(lessonHtml).join("")}</div>
     <div class="sec"><h2><span class="mono">02</span>Szybkie wygrane</h2>${w}</div>
@@ -607,7 +607,7 @@ function showResult(){
     ${R.pomin.length?`<div class="sec"><h2><span class="mono">04</span>Pomiń na razie</h2><ul class="plain">${R.pomin.map(([t,p])=>`<li><b>${esc(t)}</b> – ${esc(p)}</li>`).join("")}</ul></div>`:""}
     <section class="download r-a2 r-cyan r-strong">
       <h2>Wrzuć to Claude'owi</h2>
-      <p>Plik ma Twój profil, plan i instrukcję dla Claude'a. Claude sprawdzi deklaracje w plikach, poprawi plan i zapisze go u Ciebie, żeby w każdej sesji wiedział, na którym etapie kursu jesteś.</p>
+      <p>W pliku masz profil i plan, a na górze instrukcję dla Claude'a. Claude sprawdzi Twoje odpowiedzi w plikach i zapisze plan u Ciebie. Od tej chwili w każdej sesji wie, na którym etapie kursu jesteś.</p>
       <div class="actions">
         <button class="btn green" id="dl" type="button">Pobierz raport (.md)</button>
         <button class="btn ghost" id="cp" type="button">Kopiuj do schowka</button>
@@ -636,7 +636,11 @@ function najpierw(k, a, r){
   const brak = wymaganeLekcje(k).filter(w=>!ob.has(w.id) && !wczesniej.includes(w.id));
   return brak.length ? ` – najpierw: ${brak.map(w=>`„${w.tytul}” (${w.modul})`).join(", ")}` : "";
 }
-function dominujacy(e){ const c={}; e.forEach(o=>o.k.obs.forEach(x=>c[x]=(c[x]||0)+1)); return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]; }
+// obszar etapu do nazwy; etap 3 nie powtarza nazwy etapu 2
+function dominujacy(e, zajety){ const c={}; e.forEach(o=>o.k.obs.forEach(x=>c[x]=(c[x]||0)+1));
+  const s = Object.entries(c).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  return s.find(x=>x!==zajety) || s[0]; }
+const nazwyEtapow = etapy => { const n=[]; etapy.forEach((e,i)=>n.push(dominujacy(e, n[i-1]))); return n; };
 function zdanieEtapu(e,a,i){
   const b = e.flatMap(o=>o.k.bol).find(x=>(a.bol||[]).includes(x));
   const celObs = CEL_OBS[(a.cel||{}).k]||[];
@@ -679,7 +683,7 @@ function raport(a, r){
   const wyg = r.wygrane.length ? r.wygrane.map(o=>{ const sp=swParts(o.k); return `- [ ] **${sp.robota}**\n  Lekcja: ${o.k.tytul} (${o.k.modul}) · Gotowiec: ${o.k.gotowiec||"brak"} · Warunek: ${sp.warunek}`; }).join("\n")
     : (NIE_MA_CC(a) ? "Żadna na razie: pierwsza przyjdzie po instalacji Claude Code z lekcji „Pierwsza najważniejsza lekcja”." : "Żadna szybka wygrana nie pasuje do zadeklarowanych narzędzi. Pierwszą otworzy podpięcie strony albo Search Console do Claude'a.");
   const got = r.got.length ? r.got.map(g=>`- \`${g}\`${g.startsWith("apki/")?" – do uruchomienia z repo, nie instaluje się do Claude'a":""}`).join("\n")+`\n\nRepo kursu: ${REPO}${r.slop?`\nRepo Slopkillera: ${REPO_SK}`:""}\nSkanu nie było: sprawdź, których z tych gotowców kursant jeszcze nie ma.` : "Na start nie potrzeba gotowców z repo.";
-  const etapy = r.etapy.map((e,i)=>`### Etap ${i+2} – ${OBS_ETAP[dominujacy(e)]||"kolejne lekcje"}\n\n${zdanieEtapu(e,a,i)}\n\n${e.map(o=>`- [ ] ${L(o)} – ${malą(pierwszeZdanie(o.k.po))}${najpierw(o.k,a,r)}`).join("\n")}`).join("\n\n");
+  const NE = nazwyEtapow(r.etapy); const etapy = r.etapy.map((e,i)=>`### Etap ${i+2} – ${OBS_ETAP[NE[i]]||"kolejne lekcje"}\n\n${zdanieEtapu(e,a,i)}\n\n${e.map(o=>`- [ ] ${L(o)} – ${malą(pierwszeZdanie(o.k.po))}${najpierw(o.k,a,r)}`).join("\n")}`).join("\n\n");
   const pomin = r.pomin.length ? r.pomin.map(([t,p])=>`- ${t} – ${p}`).join("\n") : "Nic, wszystko z mapy może się przydać.";
   const nieMa = r.nieMa.length ? r.nieMa.join("\n\n") : "Wszystko, co kursant zaznaczył, ma pokrycie w lekcjach.";
   const zrob = ob.length ? ob.map(k=>`- ${k.tytul} (${k.modul}) – obejrzana przed testem`).join("\n") : "Pusto: kursant nie zaznaczył żadnej obejrzanej lekcji.";
@@ -694,9 +698,9 @@ Kurs: Hybrydowy Content Marketing (HCM) · Data: ${d} · Mapa lekcji: wersja ${W
 To wynik testu poziomującego, który kursant wypełnił w przeglądarce. Poniżej są dwa dokumenty: „Profil kursanta HCM” i „Roadmapa HCM”. Wszystko w nich to deklaracje: skanu środowiska nie było. Zrób tak:
 
 1. Zapytaj, w którym folderze kursant na co dzień pracuje nad treściami. Tam zapiszesz wynik.
-2. Sprawdź, co da się sprawdzić bez otwierania sekretów: czy jest globalny i projektowy \`CLAUDE.md\`, jakie skille i agenci są zainstalowani (same nazwy), czy w \`~/.claude/settings.json\` jest reguła \`deny\` na \`.env\`, jakie narzędzia widzisz podpięte w tej sesji. Najpierw powiedz kursantowi, co obejrzysz. Plików \`.env\`, kluczy i treści dokumentów klientów nie otwieraj. Gdy coś przeczy deklaracji, powiedz to jednym zdaniem i popraw profil.
-3. Pokaż roadmapę krótko: lekcje na start, szybkie wygrane, co pominąć. Zapytaj jednym pytaniem, czy coś poprawić. Nie dodawaj lekcji spoza roadmapy ani godzin, kwot i obietnic wyniku.
-4. Po zgodzie zapisz dwa pliki w folderze roboczym: \`hcm/profil.md\` (sekcja „Profil kursanta HCM” z uzupełnionymi ścieżkami i wynikiem sprawdzenia) i \`hcm/roadmapa.md\` (sekcja „Roadmapa HCM”).
+2. Sprawdź, co da się sprawdzić bez otwierania sekretów: czy jest globalny i projektowy \`CLAUDE.md\`, jakie skille i agenci są zainstalowani (same nazwy), czy w \`~/.claude/settings.json\` jest reguła \`deny\` na \`.env\` (z tego pliku czytasz tylko sekcję \`permissions\`), jakie narzędzia widzisz podpięte w tej sesji. Gotowce z sekcji „Doinstaluj” porównaj z nazwami zainstalowanych skilli. Najpierw powiedz kursantowi, co obejrzysz. Plików \`.env\`, kluczy i treści dokumentów klientów nie otwieraj. Gdy coś przeczy deklaracji, powiedz to jednym zdaniem i popraw profil.
+3. Pokaż roadmapę krótko: lekcje na start, szybkie wygrane, co pominąć. Przy lekcjach z linią „Pomiń, jeśli” zapytaj, czy kursant spełnia ten warunek. Jeśli tak, przenieś lekcję do „Pomiń na razie” i na jej miejsce weź pierwszą lekcję z „Potem”. Bolączki zapisane bez tagu i ograniczenia z profilu (np. dane klientów nie mogą opuścić firmy) omów przy tej samej okazji, wskazując lekcje, których dotyczą. Zapytaj jednym pytaniem, czy coś poprawić. Nie dodawaj lekcji spoza roadmapy, własnych szacunków czasu wdrożenia, kwot ani obietnic wyniku. Długości nagrań z roadmapy zostają.
+4. Po zgodzie załóż w folderze roboczym podfolder \`hcm\` i zapisz w nim dwa pliki: \`profil.md\` (sekcja „Profil kursanta HCM” z uzupełnionymi ścieżkami i wynikiem sprawdzenia, deklaracje potwierdzone skanem oznacz jako potwierdzone) i \`roadmapa.md\` (sekcja „Roadmapa HCM”). Ścieżki wpisuj bezwzględne. Gdy kursant nie ma lokalnej kopii repo kursu, wpisz „brak klonu” i adres repo.
 5. Zapytaj osobno, czy dopisać do \`CLAUDE.md\` folderu roboczego blok z końca tego pliku. Bez zgody nie zmieniaj żadnego pliku.
 6. Jeśli masz skill \`/od-czego-zaczac\`: po zapisaniu plików powiedz kursantowi, że kolejne przeliczenie planu robi ten skill w tym samym folderze.
 7. Na koniec powiedz, od której lekcji zacząć następną sesję. Nie zaczynaj lekcji w tej samej rozmowie.
