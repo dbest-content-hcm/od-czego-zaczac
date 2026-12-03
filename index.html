@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Od czego zacząć – test kursu HCM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Oxanium:wght@600;700&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--bg:#0a0d12;--card:#0f1520;--border:#1a2a3a;--cyan:#00d4e8;--cyan2:#00f0ff;--green:#00e8a2;--red:#ff5c5c;--txt:#ffffff;--muted:#c3ccd8;--dim:#8fa0b3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Exo 2',system-ui,sans-serif;font-size:17px;line-height:1.6;
+  background-image:linear-gradient(rgba(0,212,232,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,232,.035) 1px,transparent 1px);background-size:44px 44px}
+a{color:var(--cyan)}
+a:hover{color:var(--cyan2)}
+:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+.brand{font-family:'Share Tech Mono',monospace;color:var(--dim);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
+.brand b{color:var(--cyan);font-weight:400}
+h1,h2{font-family:'Oxanium',sans-serif;line-height:1.2;margin:0 0 14px}
+h1{font-size:clamp(30px,6vw,44px)}
+h1 span{color:var(--cyan)}
+h2{font-size:clamp(22px,4.4vw,28px)}
+h3{font-family:'Rajdhani',sans-serif;font-size:21px;margin:0 0 6px;line-height:1.25}
+.lead{font-size:19px;color:var(--muted);margin:0 0 22px}
+.mono{font-family:'Share Tech Mono',monospace}
+ul.plain{padding-left:20px;margin:0 0 20px}
+ul.plain li{margin-bottom:6px}
+.note{color:var(--dim);font-size:15px}
+
+/* ramki DBest: a1, a2, b */
+@keyframes r-puls{0%,100%{opacity:.6}50%{opacity:1}}
+.r-a1,.r-a2{--cut:16px;--edge:#1a2a3a;--tick:#00e8a2;--trace:#00d4e8;--fill:#0f1520;position:relative;isolation:isolate;border:0;border-radius:0;background:none;box-shadow:none}
+.r-a1::before,.r-a2::before{content:'';position:absolute;inset:0;z-index:-1;border:1px solid var(--edge);
+  background:linear-gradient(45deg,transparent calc(50% - .75px),var(--edge) calc(50% - .75px),var(--edge) calc(50% + .75px),transparent calc(50% + .75px)) 100% 0/var(--cut) var(--cut) no-repeat border-box,
+  linear-gradient(45deg,transparent calc(50% - .75px),var(--edge) calc(50% - .75px),var(--edge) calc(50% + .75px),transparent calc(50% + .75px)) 0 100%/var(--cut) var(--cut) no-repeat border-box,
+  linear-gradient(135deg,rgba(255,255,255,.025),transparent 55%) border-box,var(--fill);
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.r-a1::after,.r-a2::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(45deg,transparent calc(50% + 3.25px),var(--tick) calc(50% + 3.25px),var(--tick) calc(50% + 5.25px),transparent calc(50% + 5.25px)) 100% 0/var(--cut) var(--cut) no-repeat,
+  linear-gradient(45deg,transparent calc(50% - 5.25px),var(--tick) calc(50% - 5.25px),var(--tick) calc(50% - 3.25px),transparent calc(50% - 3.25px)) 0 100%/var(--cut) var(--cut) no-repeat;
+  filter:drop-shadow(0 0 3px var(--tick));animation:r-puls 3.2s ease-in-out infinite}
+.r-a2::after{background:linear-gradient(45deg,transparent calc(50% + 3.25px),var(--tick) calc(50% + 3.25px),var(--tick) calc(50% + 5.25px),transparent calc(50% + 5.25px)) 100% 0/var(--cut) var(--cut) no-repeat,
+  linear-gradient(45deg,transparent calc(50% - 5.25px),var(--tick) calc(50% - 5.25px),var(--tick) calc(50% - 3.25px),transparent calc(50% - 3.25px)) 0 100%/var(--cut) var(--cut) no-repeat,
+  linear-gradient(var(--trace),var(--trace)) left calc(var(--cut) + 2px) bottom 4px/35% 2px no-repeat,
+  linear-gradient(45deg,transparent calc(50% - 1px),var(--trace) calc(50% - 1px),var(--trace) calc(50% + 1px),transparent calc(50% + 1px)) left calc(var(--cut) - 9px) bottom 4px/12px 12px no-repeat}
+.r-b{--c:#1a2a3a;--len:14px;--w:2px;position:relative;border:0;border-radius:0;box-shadow:none;background:rgba(255,255,255,.025)}
+.r-b::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(var(--c),var(--c)) 0 0/var(--len) var(--w) no-repeat,linear-gradient(var(--c),var(--c)) 0 0/var(--w) var(--len) no-repeat,
+  linear-gradient(var(--c),var(--c)) 100% 0/var(--len) var(--w) no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/var(--w) var(--len) no-repeat,
+  linear-gradient(var(--c),var(--c)) 0 100%/var(--len) var(--w) no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/var(--w) var(--len) no-repeat,
+  linear-gradient(var(--c),var(--c)) 100% 100%/var(--len) var(--w) no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/var(--w) var(--len) no-repeat;
+  animation:r-puls 3.2s ease-in-out infinite}
+.r-cyan{--edge:rgba(0,212,232,.45);--tick:#00f0ff;--trace:#00d4e8;--c:#00d4e8}
+.r-green{--edge:rgba(0,232,162,.45);--tick:#00e8a2;--trace:#00e8a2;--c:#00e8a2}
+.r-strong{--cut:24px;--len:26px;--w:3px}
+@media (prefers-reduced-motion:reduce){.r-a1::after,.r-a2::after,.r-b::after{animation:none;opacity:1}html{scroll-behavior:auto}}
+
+.box{padding:26px 26px 28px;margin-bottom:22px}
+.progress{height:4px;background:var(--border);margin:0 0 8px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:0;transition:width .3s}
+.step-meta{font-family:'Share Tech Mono',monospace;color:var(--dim);font-size:14px;margin-bottom:18px}
+.q-title{font-family:'Rajdhani',sans-serif;font-size:clamp(22px,4.5vw,27px);font-weight:700;line-height:1.25;margin:0 0 8px}
+.q-help{color:var(--muted);margin:0 0 18px;font-size:16px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;margin-bottom:9px;border:1px solid var(--border);background:rgba(255,255,255,.02);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:rgba(0,212,232,.5)}
+.opt input{margin-top:5px;accent-color:var(--cyan);width:18px;height:18px;flex:none}
+.opt:has(input:checked){border-color:var(--cyan);background:rgba(0,212,232,.07)}
+.opt:has(input:focus-visible){outline:2px solid var(--cyan2);outline-offset:2px}
+.opt small{display:block;color:var(--dim);font-size:14.5px}
+.matrix{width:100%;border-collapse:collapse;margin-bottom:6px}
+.matrix th,.matrix td{padding:10px 6px;border-bottom:1px solid var(--border);text-align:center;font-size:15.5px}
+.matrix th[scope=row]{text-align:left;font-weight:600}
+.matrix thead th{font-family:'Rajdhani',sans-serif;color:var(--muted);font-size:15px;line-height:1.2}
+.matrix input{accent-color:var(--cyan);width:18px;height:18px}
+label.field{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=url],textarea{width:100%;background:#0b111a;border:1px solid var(--border);color:var(--txt);font:inherit;padding:11px 12px;border-radius:0}
+input[type=text]:focus,input[type=url]:focus,textarea:focus{border-color:var(--cyan);outline:none}
+textarea{min-height:96px;resize:vertical}
+details.mod{border:1px solid var(--border);margin-bottom:8px}
+details.mod summary{cursor:pointer;padding:11px 14px;font-weight:600}
+details.mod .lst{padding:0 14px 10px}
+details.mod label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15.5px;cursor:pointer}
+details.mod input{accent-color:var(--cyan);margin-top:4px;flex:none}
+.nav{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:22px;flex-wrap:wrap}
+.btn{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em;border:0;cursor:pointer;padding:13px 26px;color:#050a0e;
+  background:linear-gradient(135deg,#00f0ff,#00d4e0);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--cyan);border:1px solid rgba(0,212,232,.5);clip-path:none}
+.btn.green{background:linear-gradient(135deg,#00e8a2,#00c98b)}
+.err{color:#ff8a8a;font-size:15px;min-height:1.2em;margin-top:8px}
+.hidden{display:none !important}
+
+/* wynik */
+.tag{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:13.5px;color:var(--green);border:1px solid rgba(0,232,162,.35);padding:1px 8px;margin:0 6px 6px 0}
+.lesson{padding:20px 22px 20px;margin-bottom:16px}
+.lesson .meta{font-family:'Share Tech Mono',monospace;color:var(--dim);font-size:14px;margin-bottom:8px}
+.lesson p{margin:6px 0}
+.lesson .need{color:var(--muted);font-size:15.5px}
+.lesson .need b{color:var(--txt)}
+.num{font-family:'Share Tech Mono',monospace;color:var(--cyan);margin-right:8px}
+.sum{font-family:'Share Tech Mono',monospace;color:var(--green);margin:-4px 0 16px}
+.sec{margin-top:38px}
+.sec>h2{display:flex;gap:10px;align-items:baseline}
+.sec>h2 .mono{color:var(--cyan);font-size:18px}
+.stage{padding:18px 22px;margin-bottom:14px}
+.stage ul{margin:8px 0 0;padding-left:20px}
+.stage li{margin-bottom:6px}
+.download{padding:28px 26px;margin-top:40px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 6px}
+.steps{padding-left:22px;margin:0}
+.steps li{margin-bottom:8px}
+code{font-family:'Share Tech Mono',monospace;color:var(--cyan2);background:rgba(0,212,232,.08);padding:1px 6px;font-size:.92em}
+footer{margin-top:50px;color:var(--dim);font-size:14px;font-family:'Share Tech Mono',monospace}
+@media (max-width:560px){.box{padding:20px 16px 22px}.lesson{padding:18px 16px}.matrix th,.matrix td{padding:8px 3px;font-size:14px}.btn{width:100%}.nav{flex-direction:column-reverse;align-items:stretch}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><b>DBest Content</b> · Kurs Hybrydowy Content Marketing</div>
+
+  <main id="app">
+    <section id="intro">
+      <h1>Od czego zacząć <span>kurs HCM</span></h1>
+      <p class="lead">Kurs ma ponad 50 lekcji i ciągle rośnie. Odpowiedz na kilkanaście pytań, a dostaniesz 2–3 lekcje na start, szybkie wygrane i plik, z którego Claude zrobi Twój plan kursu.</p>
+      <div class="box r-a2 r-cyan">
+        <h3>Co dostaniesz na końcu</h3>
+        <ul class="plain">
+          <li>lekcje na start, każdą z jednym zdaniem, dlaczego właśnie dla Ciebie,</li>
+          <li>szybkie wygrane, czyli robotę na jeden dzień z gotowcami z kursu,</li>
+          <li>listę tego, co możesz na razie pominąć,</li>
+          <li>plik <code>.md</code> do wrzucenia Claude'owi. Claude zapisze z niego Twój profil i roadmapę, a w kolejnych sesjach będzie wiedział, na którym etapie kursu jesteś.</li>
+        </ul>
+        <p class="note">Zajmie Ci to 5–8 minut. Odpowiedzi nigdzie nie wysyłam: zostają w Twojej przeglądarce i w pliku, który sam pobierzesz.</p>
+      </div>
+      <div class="nav"><span></span><button class="btn" id="start">Zaczynam test</button></div>
+      <p class="note" id="resume-note"></p>
+    </section>
+
+    <section id="quiz" class="hidden" aria-live="polite">
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <div class="step-meta" id="meta"></div>
+      <form id="qform" class="box r-a1" novalidate></form>
+      <div class="nav">
+        <button class="btn ghost" id="back" type="button">Wstecz</button>
+        <button class="btn" id="next" type="button">Dalej</button>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+    </section>
+
+    <section id="result" class="hidden"></section>
+  </main>
+
+  <footer>Mapa lekcji z 2026-12-02 · <a href="https://dbest-content.com/" rel="noopener noreferrer">dbest-content.com</a></footer>
+</div>
+
+<script>
+"use strict";
+const MAPA = [{"tytul": "Pierwsza najważniejsza lekcja", "modul": "Moduł 0. Fundamenty", "id": "e53d0073-bd1c-48ba-89e8-3f508503e8d9", "czas": "28 min", "po": "Masz zainstalowanego Claude Code, znasz tryby uprawnień, limity i okno kontekstu oraz różnicę między skillem a agentem. Wiesz, po co zlecać Claude'owi budowę małych apek zamiast palić tokeny na pobieranie treści.", "pomin": "pracujesz w Claude Code na co dzień, znasz tryby uprawnień, limity i okno kontekstu, odróżniasz skill od agenta, a repo z materiałami kursu masz już pobrane.", "dlaKogo": ["kazdy"], "bol": ["nie-wiem-od-czego-zaczac", "claude-gubi-kontekst", "nie-umiem-kodowac"], "obs": ["fundamenty-claude", "wlasne-narzedzia"], "wymaga": "komputer z Windows lub macOS, płatna subskrypcja Claude; do ćwiczenia z końca lekcji strona na WordPressie; do apki seo-pipeline klucze API, m.in. do pobierania wyników wyszukiwania (np. Brave)", "gotowiec": "apki/pobieracz-tresci, apki/topical-map-builder, apki/seo-pipeline", "sw": "tak – masz płatną subskrypcję Claude i czynność z własnej pracy, którą chcesz zautomatyzować: instalujesz Claude Code, pytasz go w trybie plan, czy da się to zrobić i jak zrobić to bezpiecznie, a potem zlecasz mu prostą apkę z interfejsem, np. do pobierania treści ze stron", "poziom": "start", "twin": "", "min": 28}, {"tytul": "Automatyzacja treści na WP", "modul": "Moduł 0. Fundamenty", "id": "b3396300-021b-4382-8d24-c4fd8439f428", "czas": "28 min", "po": "Masz zainstalowanego agenta blog-writer i znasz jego kroki od researchu po obrazek. Umiesz połączyć Claude'a z WordPressem przez hasło aplikacji, dodać draft i zaplanować linkowanie wewnętrzne z mapy witryny.", "pomin": "Claude dodaje już drafty na Twoim WordPressie z osobnego konta z hasłem aplikacji, a artykuły piszesz własnym agentem z planem linkowania wewnętrznego.", "dlaKogo": ["kazdy"], "bol": ["pisanie-zjada-czas", "reczna-publikacja", "stare-tresci-leza"], "obs": ["pisanie-tresci", "publikacja-wordpress"], "wymaga": "Claude Code, „Pierwsza najważniejsza lekcja”, dostęp do repo z materiałami kursu, WordPress z prawem zakładania użytkowników i haseł aplikacji; opcjonalnie NeuronWriter z dostępem do API (plan co najmniej Gold) i NotebookLM", "gotowiec": "agenty/blog-writer", "sw": "tak – masz WordPressa i możesz założyć na nim użytkownika z rolą redaktora: łączysz Claude'a ze stroną hasłem aplikacji, dodajesz testowy draft, katalogujesz wpisy z mapy witryny i wstawiasz linki wewnętrzne do jednego wpisu", "poziom": "start", "twin": "", "min": 28}, {"tytul": "Jak aplikacje się komunikują (API, MCP, CLI)", "modul": "Moduł 0. Fundamenty", "id": "4815f674-993b-46e9-909d-3e7acb554549", "czas": "19 min", "po": "Wiesz, czym różnią się API, serwer MCP i CLI, co to endpoint, klucz API oraz metody GET i POST i dlaczego klucza nie wklejasz w czat. Umiesz dodać serwer MCP do Claude Code z terminala i się w nim zalogować.", "pomin": "odróżniasz API od MCP i CLI, wiesz, skąd wziąć klucz API, i masz już w Claude Code choć jeden podłączony serwer MCP.", "dlaKogo": ["kazdy"], "bol": ["nie-wiem-co-claude-potrafi", "boje-sie-o-dane"], "obs": ["fundamenty-claude", "integracje"], "wymaga": "Claude Code w terminalu; do powtórzenia logowania do serwera MCP konto NeuronWriter z dostępem do API (pakiet Gold); pokaz zapytania HTTP w n8n jest do obejrzenia, bez powtarzania", "gotowiec": "skille/ai-search-optimizer", "sw": "tak – masz Claude Code i konto NeuronWriter z dostępem do API (pakiet Gold): dodajesz serwer MCP NeuronWritera, logujesz się i poleceniem w czacie zakładasz edytor dla własnej frazy", "poziom": "start", "twin": "", "min": 19}, {"tytul": "Jak działa Claude Code (i inne agenty)", "modul": "Moduł 1. Claude Code w content marketingu", "id": "bdbb2796-3a5c-4bd7-9059-5f4ba3fb184f", "czas": "5 min", "po": "Wiesz, że Claude Code steruje komputerem przez terminal i z jednego polecenia wykona ciąg kroków: pobierze stronę, założy folder, zapisze treść w pliku .md. To wprowadzenie, bez instalacji.", "pomin": "pracujesz już z agentem, który wykonuje polecenia na plikach twojego komputera.", "dlaKogo": ["kazdy"], "bol": ["nie-wiem-od-czego-zaczac", "nie-wiem-co-claude-potrafi"], "obs": ["fundamenty-claude"], "wymaga": "nic", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 5}, {"tytul": "Pierwsze uruchomienie Claude Code", "modul": "Moduł 1. Claude Code w content marketingu", "id": "d00a113f-95e6-46d8-a61b-53f364c495e2", "czas": "6 min", "po": "Masz zainstalowany Claude Code i wiesz, czym różnią się trzy sposoby pracy z nim: aplikacja desktopowa, terminal i wtyczka w IDE (np. VS Code).", "pomin": "masz zainstalowany Claude Code i wybrany sposób pracy z nim (aplikacja, terminal albo IDE).", "dlaKogo": ["kazdy"], "bol": ["nie-wiem-od-czego-zaczac"], "obs": ["fundamenty-claude"], "wymaga": "płatna subskrypcja Claude", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 6}, {"tytul": "Zarządzanie kontekstem i zużyciem", "modul": "Moduł 1. Claude Code w content marketingu", "id": "fcf9918e-2afd-485c-b24e-9f37a54d4288", "czas": "19 min", "po": "Umiesz sprawdzić zużycie (/usage, /insights) i odciążyć sesję (/compact, /clear). Wiesz, jak dobierać model i wysiłek do zadania oraz co stale obciąża każdą sesję: CLAUDE.md, opisy agentów i skilli, serwery MCP.", "pomin": "nie dochodzisz do limitów subskrypcji, a sesje czyścisz albo kompaktujesz przed połową okna kontekstowego.", "dlaKogo": ["kazdy"], "bol": ["claude-gubi-kontekst"], "obs": ["fundamenty-claude"], "wymaga": "Claude Code", "gotowiec": "brak", "sw": "tak – masz za sobą historię sesji w Claude Code: uruchom /insights i każ Claude'owi w trybie planowania wdrożyć zalecenia z raportu, z podziałem na globalny i projektowe CLAUDE.md", "poziom": "start", "twin": "", "min": 19}, {"tytul": "Bezpieczeństwo i higiena Claude Code", "modul": "Moduł 1. Claude Code w content marketingu", "id": "d22d538b-e07e-4410-a104-6984e79ac4b7", "czas": "11 min", "po": "Masz reguły deny na pliki .env i foldery z sekretami, a klucze API w zmiennych środowiskowych zamiast w czacie. Wiesz, kiedy nie włączać trybu bypass permissions i po co sprawdzać obce skille, wtyczki i foldery przed użyciem.", "pomin": "masz już reguły deny na sekrety, klucze w zmiennych środowiskowych i nie pracujesz globalnie w trybie bypass permissions.", "dlaKogo": ["kazdy"], "bol": ["boje-sie-o-dane"], "obs": ["fundamenty-claude"], "wymaga": "Claude Code; pod lekcją w panelu jest załącznik z zasadami bezpieczeństwa do wklejenia Claude'owi", "gotowiec": "brak", "sw": "tak – masz zainstalowany Claude Code: ustaw reguły deny na pliki .env i foldery z sekretami, przenieś klucze API do zmiennych środowiskowych i sprawdź w plikach ustawień, czy reguły faktycznie tam są", "poziom": "start", "twin": "", "min": 11}, {"tytul": "Struktura - Claude.md, memory.md, inne.md", "modul": "Moduł 1. Claude Code w content marketingu", "id": "6390254e-7f57-45b4-9bc3-5e5b6bcb6c27", "czas": "10 min", "po": "Wiesz, w jakiej kolejności Claude czyta globalny CLAUDE.md, projektowy CLAUDE.md i MEMORY.md. Umiesz założyć CLAUDE.md dla folderu komendą /init i rozdzielić zasady między projekty, np. inny styl dla każdego klienta.", "pomin": "masz globalny CLAUDE.md, osobne CLAUDE.md w folderach projektów i sprawdzasz, co Claude do nich dopisuje.", "dlaKogo": ["kazdy"], "bol": ["claude-gubi-kontekst"], "obs": ["fundamenty-claude"], "wymaga": "Claude Code", "gotowiec": "brak", "sw": "tak – masz folder klienta albo projektu z materiałami (brief, research, audyt, rozmowy): uruchom w nim /init i sprawdź, czy powstały CLAUDE.md zgadza się z tym, co wiesz o projekcie", "poziom": "start", "twin": "", "min": 10}, {"tytul": "Skille", "modul": "Moduł 1. Claude Code w content marketingu", "id": "efad362a-47fe-469f-a243-608ede04de56", "czas": "18 min", "po": "Wiesz, z czego składa się skill (SKILL.md z nazwą i opisem, folder references) i że robi się go dla czynności powtarzanej według tych samych kroków. Umiesz zlecić Claude'owi skilla z materiału źródłowego i poprawić go po teście.", "pomin": "tworzysz już własne skille ze skill-creatorem i poprawiasz je po testach na własnych tekstach.", "dlaKogo": ["kazdy"], "bol": ["powtarzalna-robota", "nie-wiem-co-claude-potrafi"], "obs": ["fundamenty-claude"], "wymaga": "Claude Code, skill skill-creator od Anthropic (spoza repo kursu; lekcja każe sprawdzić, czy jest wśród zainstalowanych skilli)", "gotowiec": "brak", "sw": "tak – masz czynność powtarzaną według tych samych kroków i materiał źródłowy do niej (wytyczne, e-book, research): każ Claude'owi zrobić z niego skilla i porównaj wynik ze skillem i bez niego na jednym tekście", "poziom": "start", "twin": "", "min": 18}, {"tytul": "Agenty", "modul": "Moduł 1. Claude Code w content marketingu", "id": "a8964c54-5094-49b9-b743-ab68d936dff5", "czas": "15 min", "po": "Wiesz, czym agent różni się od skilla: łączy wiele etapów, a każdy subagent ma własny kontekst. Umiesz zlecić Claude'owi budowę agenta w trybie planowania i sprawdzić, czy jego pliki instrukcji zgadzają się z twoimi wytycznymi.", "pomin": "skille robią ci robotę bez poprawiania po nich albo budujesz już własnych agentów z subagentami.", "dlaKogo": ["kazdy"], "bol": ["powtarzalna-robota", "nie-wiem-co-claude-potrafi"], "obs": ["fundamenty-claude", "automatyzacja"], "wymaga": "Claude Code, „Skille”", "gotowiec": "agenty/blog-writer", "sw": "tak – masz wieloetapowy proces, w którym pojedyncze skille przestały wystarczać, najlepiej ze spisanymi wytycznymi: opisz Claude'owi kroki w trybie planowania, odpowiedz na jego pytania i puść agenta na jednym materiale", "poziom": "średni", "twin": "", "min": 15}, {"tytul": "Konektory", "modul": "Moduł 1. Claude Code w content marketingu", "id": "bf3465a8-47a6-4e09-ab69-cddb10e2052c", "czas": "5 min", "po": "Wiesz, gdzie w Claude'ie jest katalog konektorów i jak sprawdzić, czy twoje narzędzie ma konektor (są m.in. Ahrefs, Semrush, Notion, n8n). Wiesz, do czego ich użyć: praca na skrzynce i kalendarzu, raporty z danych z kilku narzędzi.", "pomin": "masz już podpięte konektory do narzędzi, w których pracujesz i z których zbierasz dane do raportów.", "dlaKogo": ["kazdy"], "bol": ["raporty-recznie", "powtarzalna-robota"], "obs": ["fundamenty-claude", "integracje"], "wymaga": "Claude Code, konta w narzędziach, które podpinasz (w lekcji Gmail i Google Calendar)", "gotowiec": "brak", "sw": "tak – masz skrzynkę Gmail podpiętą jako konektor (samego podpinania lekcja nie pokazuje): każ Claude'owi podsumować maile od wybranego nadawcy z ostatniego tygodnia", "poziom": "start", "twin": "", "min": 5}, {"tytul": "Jak spiąć GSC z Claudem", "modul": "Moduł 1. Claude Code w content marketingu", "id": "14a07ab6-9f1e-4ac3-91fb-354435d5e075", "czas": "9 min", "po": "Masz Google Search Console podpięte do Claude'a przez konto usługi z Google Cloud i serwer MCP, z dostępem tylko do wybranych domen. Umiesz poprosić Claude'a o raport z GSC, np. top 20 stron po kliknięciach.", "pomin": "Claude ma już dostęp do twoich danych z Google Search Console albo nie pracujesz na danych z GSC.", "dlaKogo": ["kazdy"], "bol": ["raporty-recznie", "tresci-nie-rankuja"], "obs": ["analityka", "seo"], "wymaga": "Claude Code, konto Google z projektem w Google Cloud Console, rola właściciela usługi w Google Search Console albo klient, który doda konto usługi", "gotowiec": "brak", "sw": "tak – jesteś właścicielem usługi w Google Search Console albo klient doda tam twoje konto usługi: podepnij GSC do Claude'a i wygeneruj raport top 20 stron po kliknięciach z ostatnich 28 dni", "poziom": "średni", "twin": "", "min": 9}, {"tytul": "n8n w Claude Code (MCP)", "modul": "Moduł 2. Automatyzacje w n8n", "id": "6a0986d5-9be2-40cc-9bb2-760c79abf058", "czas": "10 min", "po": "Masz n8n podłączone do Claude Code przez serwer MCP i pierwszy workflow zbudowany poleceniem w czacie. Wiesz, jak naprawiać błędy zrzutem ekranu wklejonym do Claude'a i jak dodać klucz API jako poświadczenie w n8n.", "pomin": "Claude Code ma już u Ciebie połączenie z n8n przez MCP i zbudował Ci działający workflow.", "dlaKogo": ["kazdy"], "bol": ["powtarzalna-robota", "nie-umiem-kodowac"], "obs": ["automatyzacja", "integracje"], "wymaga": "instancja n8n z włączonym Instance-level MCP, Claude Code, „Jak aplikacje się komunikują (API, MCP, CLI)”, w n8n poświadczenia do Gmaila i modelu Gemini; do części o kluczach API konto SerpAPI", "gotowiec": "brak", "sw": "tak – masz instancję n8n z włączonym MCP i Claude Code: podłączasz n8n do Claude'a jedną komendą i zlecasz mu prosty workflow na własny przypadek, np. czat na wejściu, model językowy i mail na wyjściu", "poziom": "średni", "twin": "", "min": 10}, {"tytul": "Jak płyną dane w n8n", "modul": "Moduł 2. Automatyzacje w n8n", "id": "4aedcf7c-68b5-457e-8071-9d77a4c81b20", "czas": "21 min", "po": "Wiesz, jak dane płyną przez workflow w n8n: od triggera do ujścia. Wiesz, kiedy użyć węzłów IF, Filter, Switch, Split Out, Limit, Aggregate, pętli i Wait oraz po co zapisywać status elementów w Google Sheets.", "pomin": "budujesz już w n8n workflow z rozgałęzieniami i pętlą albo workflow ustawia Ci Claude przez MCP i nie potrzebujesz rozumieć, co dzieje się w środku.", "dlaKogo": ["kazdy"], "bol": ["powtarzalna-robota", "nie-umiem-kodowac"], "obs": ["automatyzacja"], "wymaga": "n8n; do powtórzenia przykładów poświadczenia do Gmaila, Gemini, SerpAPI, Tavily i Google Sheets", "gotowiec": "brak", "sw": "nie", "poziom": "średni", "twin": "", "min": 21}, {"tytul": "Youtube: Apka lokalna w n8n", "modul": "Moduł 2. Automatyzacje w n8n", "id": "6f32eff4-ba4f-4065-b029-ead43a26f40e", "czas": "16 min", "po": "Wiesz, jak połączyć workflow w n8n z aplikacją działającą na Twoim komputerze: tunel ngrok zamiast otwierania portów i węzeł HTTP Request z adresem API apki. Wiesz, że tunel zamykasz, gdy go nie potrzebujesz.", "pomin": "nie masz na komputerze własnej aplikacji, do której n8n miałoby sięgać, albo łączysz już n8n z lokalną apką przez tunel lub VPN.", "dlaKogo": ["kazdy"], "bol": ["powtarzalna-robota", "nie-umiem-kodowac", "boje-sie-o-dane"], "obs": ["automatyzacja", "wlasne-narzedzia"], "wymaga": "n8n na serwerze albo w chmurze; własna aplikacja uruchomiona lokalnie na porcie, z API przyjmującym dane z n8n (lekcja nie pokazuje jej budowy, odsyła z tym do Claude Code lub Codexa); ngrok (start bezpłatny) albo VPN; terminal", "gotowiec": "brak", "sw": "tak – masz n8n i działającą na komputerze apkę z API: wystawiasz ją tunelem ngrok, wklejasz adres tunelu ze ścieżką API do węzła HTTP Request i puszczasz jeden przebieg workflow", "poziom": "zaawansowany", "twin": "", "min": 16}, {"tytul": "YouTube: Monitoring LLM w n8n", "modul": "Moduł 2. Automatyzacje w n8n", "id": "6048cb88-e92e-4bd9-b09b-c38b32207dfd", "czas": "24 min", "po": "Masz workflow w n8n, który według harmonogramu pobiera zapytania z Google Sheets, zadaje każde trzem modelom przez OpenRouter i zapisuje w arkuszu podsumowanie wspomnianych marek. Wiesz, czego taki pomiar nie pokazuje.", "pomin": "masz narzędzie albo własny automat, który cyklicznie odpytuje modele językowe przez API o Twoje frazy i zapisuje, jakie marki padają w odpowiedziach.", "dlaKogo": ["kazdy"], "bol": ["raporty-recznie", "tresci-nie-rankuja"], "obs": ["analityka", "automatyzacja"], "wymaga": "n8n; konto OpenRouter z kluczem API (w lekcji modele Gemini, GPT i Claude); poświadczenia do Google Sheets i Gemini w n8n; arkusz Google z kolumną na frazy i kolumną na raport; ChatGPT albo inny model do ułożenia listy zapytań", "gotowiec": "brak", "sw": "tak – masz n8n, klucz OpenRouter i poświadczenia do Google Sheets: wpisujesz do arkusza kilkanaście zapytań o swoją usługę lub markę, budujesz pętlę z trzema modelami i podsumowaniem, puszczasz pierwszy przebieg i czytasz raporty w arkuszu", "poziom": "średni", "twin": "", "min": 24}, {"tytul": "Youtube: Research w n8n", "modul": "Moduł 2. Automatyzacje w n8n", "id": "32873055-2547-4aaa-8a02-32a5a1197349", "czas": "34 min", "po": "Wiesz, czym różni się research z jednego narzędzia (Perplexity, You.com) od własnego łańcucha w n8n. Umiesz pobrać wyniki z Brave Search, ściągnąć treść stron przez Tavily, scalić ją, oczyścić i rozgałęzić zapytanie na kilka.", "pomin": "budujesz już w n8n workflow, które pobierają wyniki wyszukiwania, ściągają samą treść stron i podają ją modelowi jako jeden scalony element.", "dlaKogo": ["kazdy"], "bol": ["tresci-nie-rankuja", "powtarzalna-robota"], "obs": ["automatyzacja", "seo"], "wymaga": "n8n; klucze API do Brave Search, Tavily i modelu językowego (w lekcji Gemini); do pobrania wyników Google dla rozgałęzionych zapytań konto DataForSEO (płatne); Google AI Studio do liczenia tokenów i napisania funkcji czyszczącej; opcjonalnie Perplexity, You.com, SerpAPI, NewsAPI, Firecrawl", "gotowiec": "brak", "sw": "tak – masz n8n oraz klucze do Brave Search, Tavily i modelu językowego: wpisujesz własną frazę, pobierasz 10 wyników, ściągasz ich treść, scalasz ją węzłem Aggregate, czyścisz funkcją w węźle Code i podajesz modelowi z własnym poleceniem", "poziom": "średni", "twin": "", "min": 34}, {"tytul": "Piramida strategii treści", "modul": "Moduł 3. Strategia treści metodą 8K", "id": "71570801-1d10-456a-8387-1a51e5fcb292", "czas": "5 min", "po": "Wiesz, z jakich pięter składa się piramida strategii treści i w jakiej kolejności się je wypełnia. Masz otwartą kartę pracy `index.html` z nazwą projektu i zapisanym postępem. To wprowadzenie do modułu.", "pomin": "Nie budujesz teraz strategii treści i nie wchodzisz w pozostałe lekcje tego modułu.", "dlaKogo": ["kazdy"], "bol": ["brak-strategii"], "obs": ["strategia-tresci"], "wymaga": "załączniki pod lekcją w panelu: karta pracy `index.html` (paczka piramida-strategii-aplikacja.zip) i komplet skilli do pięter piramidy (skille-piramida-komplet.zip)", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 5}, {"tytul": "Klient", "modul": "Moduł 3. Strategia treści metodą 8K", "id": "a6d86fd3-611e-4660-8a0c-01b4ce05d0e3", "czas": "19 min", "po": "Masz plik z profilem klienta: wybrany segment, jego zadania do wykonania (Jobs to be Done) i tabelę hipotez do weryfikacji. Wiesz, że klienta dobierasz pod własne kompetencje i realizacje, a potem sprawdzasz, czy jego rynek rośnie.", "pomin": "Masz spisany profil klienta oparty na rozmowach z klientami i trzymasz go jako plik kontekstowy w projekcie.", "dlaKogo": ["kazdy"], "bol": ["nie-znam-klienta", "brak-strategii"], "obs": ["strategia-tresci"], "wymaga": "Claude Code otwarty w folderze projektu, skill do piętra „Klient” (załącznik pod lekcją w panelu: piramida-klient.zip), lekcja „Piramida strategii treści”", "gotowiec": "brak", "sw": "tak – masz projekt (własny albo klienta) i wgrany skill z załącznika pod lekcją: przejście wywiadu ze skillem i zapis pliku z profilem klienta oraz tabelą hipotez", "poziom": "start", "twin": "", "min": 19}, {"tytul": "Kontekst", "modul": "Moduł 3. Strategia treści metodą 8K", "id": "7b358293-640d-44e2-adb0-b9bc3f0b4a10", "czas": "7 min", "po": "Wiesz, czym różni się kontekst zastany (spisany) od niespisanego i publiczny od prywatnego. Wiesz, że zasady doboru klientów i listę tych, z którymi nie chcesz pracować, spisujesz w rozmowie z AI jako kolejne piętro piramidy.", "pomin": "Masz spisane, kim jesteś jako marka, czego oczekujesz od pracy i z jakimi klientami nie pracujesz.", "dlaKogo": ["kazdy"], "bol": ["nie-znam-klienta", "brak-strategii"], "obs": ["strategia-tresci"], "wymaga": "Claude albo inny czat AI, skill do piętra „Kontekst” (załącznik pod lekcją w panelu: piramida-kontekst.zip), lekcja „Klient”", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 7}, {"tytul": "Konkurencja", "modul": "Moduł 3. Strategia treści metodą 8K", "id": "f0cb36d0-7354-4638-81d0-55c201d08c9a", "czas": "3 min", "po": "Wiesz, czym różni się konkurent bezpośredni od pośredniego i jakie materiały o nich zebrać (adresy URL z mapy witryny i postów). To wprowadzenie: sama analiza jest w lekcji Slopkillera o audycie konkurencji.", "pomin": "Masz listę konkurentów bezpośrednich i pośrednich i przechodzisz od razu do lekcji „[Slopkiller] Lekcja 5. Audyt konkurencji”.", "dlaKogo": ["kazdy"], "bol": ["nie-znam-klienta"], "obs": ["strategia-tresci"], "wymaga": "Claude albo inny czat AI, materiały z lekcji „Klient” i „Kontekst”", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 3}, {"tytul": "[Slopkiller] Lekcja 5. Audyt konkurencji", "modul": "Moduł 3. Strategia treści metodą 8K", "id": "ee6296a5-fbdb-4aa9-b072-2fdb796ce0fb", "czas": "17 min", "po": "Umiesz zebrać materiały konkurenta (deep research, posty z LinkedIna, transkrypcje z YouTube'a) i porównać się z nim skillem `/porownanie-z-konkurentem`. Masz raport: 8 wymiarów, przewagi obu stron i teren, na który nie wchodzisz.", "pomin": "Masz zebrane treści konkurentów i spisane porównanie, z którego wynika, czym się od nich różnisz.", "dlaKogo": ["kazdy"], "bol": ["nie-znam-klienta", "brak-strategii"], "obs": ["strategia-tresci"], "wymaga": "Claude (aplikacja desktopowa z funkcją Research), skill `porownanie-z-konkurentem` z repozytorium Slopkillera (osobne zaproszenie na GitHubie, instrukcja w lekcji „Zanim Zaczniesz - Ważne kwestie techniczne”); pod lekcją w panelu jest też załącznik piramida-konkurencja.zip; lista konkurentów z lekcji „Lekcja 4. Wyróżnik marki”; do postów z LinkedIna wtyczka LinkedIn Content Grab z tego samego repozytorium; opcjonalnie konto Apify z kluczem API", "gotowiec": "brak", "sw": "tak – masz listę konkurentów i zainstalowany skill `porownanie-z-konkurentem`: zebranie postów i transkrypcji jednego konkurenta do folderu i raport porównawczy z Claude'em", "poziom": "średni", "twin": "„Lekcja 5. Audyt konkurencji” (Bonus. Slopkiller, czyli przestań poprawiać po AI)", "min": 17}, {"tytul": "Kanały", "modul": "Moduł 3. Strategia treści metodą 8K", "id": "c84bf9a5-e7be-4c47-b66c-a86dacd0584c", "czas": "5 min", "po": "Wiesz, że kanały wybierasz według trzech warstw: gdzie klient szuka z intencją zakupową, gdzie działa konkurencja i co sam chcesz robić. Wiesz, że nowy kanał traktujesz jako test na 90 dni i zaczynasz od jednego dopracowanego.", "pomin": "Masz wybrany kanał główny z uzasadnieniem opartym na kliencie, konkurencji i własnych preferencjach.", "dlaKogo": ["kazdy"], "bol": ["brak-strategii"], "obs": ["strategia-tresci", "dystrybucja"], "wymaga": "Claude albo inny czat AI, skill do piętra „Kanały” (załącznik pod lekcją w panelu: piramida-kanaly.zip), materiały o kliencie i konkurencji z lekcji „Klient” i „Konkurencja”", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 5}, {"tytul": "Konwersja", "modul": "Moduł 3. Strategia treści metodą 8K", "id": "8debf192-bad2-47ab-a17d-31cb3b533a6b", "czas": "6 min", "po": "Wiesz, z czego składa się ogniwo konwersji: powód zostawienia kontaktu, miejsce zapisu i sekwencja po zapisie. Wiesz, jak ocenić lead magnet i dlaczego jednostka treści dostaje jedno CTA oraz mikrokonwersję.", "pomin": "Masz lead magnet, miejsce zapisu i sekwencję maili po zapisie, a każda treść prowadzi do jednego CTA.", "dlaKogo": ["kazdy"], "bol": ["tresci-nie-sprzedaja", "brak-strategii"], "obs": ["sprzedaz", "strategia-tresci"], "wymaga": "nic", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 6}, {"tytul": "Kontent", "modul": "Moduł 3. Strategia treści metodą 8K", "id": "653ba057-827a-4113-9d7d-63626bb4f1a4", "czas": "1 min", "po": "Wiesz, że na tym piętrze wrzucasz materiały z poprzednich pięter do AI i skillami tworzysz projekt treści na wybrane kanały. To krótki łącznik: odsyła do lekcji o źródłach tematów i o przetwarzaniu treści na inne formaty.", "pomin": "Idziesz od razu do lekcji „Kontent, czyli skąd brać tematy”.", "dlaKogo": ["kazdy"], "bol": ["brak-strategii"], "obs": ["strategia-tresci"], "wymaga": "nic", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 1}, {"tytul": "Kontent, czyli skąd brać tematy", "modul": "Moduł 3. Strategia treści metodą 8K", "id": "dda16bb3-5a42-424e-b829-aaf11219b6a3", "czas": "19 min", "po": "Wiesz, skąd brać tematy i w jakiej kolejności: Search Console, dekompozycja SERP-ów, skrzynka i rozmowy, własne realizacje, potem luki konkurencji i narzędzia do fraz. Masz skill, który przepytuje cię i wyznacza kierunek tematów.", "pomin": "Masz listę tematów zebraną z własnych danych (Search Console, pytania klientów, realizacje) i ułożoną w priorytety.", "dlaKogo": ["kazdy"], "bol": ["nie-wiem-o-czym-pisac", "tresci-nie-rankuja"], "obs": ["strategia-tresci", "seo"], "wymaga": "Claude Code albo Codex; do analizy zapytań dostęp do Google Search Console swojej strony; do aplikacji Topical Map Builder klucz API modelu (OpenRouter, OpenAI, Gemini albo Claude, subskrypcja Claude'a nie wystarczy) i OpenAI do embeddingów; opcjonalnie narzędzie do fraz, np. Ahrefs", "gotowiec": "skille/zrodla-tematow, apki/topical-map-builder", "sw": "tak – masz stronę z danymi w Google Search Console: eksport zapytań z pozycji 8–30 z kliknięciami bliskimi zera i podział z Claude'em na dopiski do istniejących tekstów oraz tematy na osobne artykuły", "poziom": "średni", "twin": "", "min": 19}, {"tytul": "Kolportaż kontentu (Content repurposing)", "modul": "Moduł 3. Strategia treści metodą 8K", "id": "eaca4c06-a773-4df5-9f40-31edcb749db9", "czas": "26 min", "po": "Umiesz poleceniami w Claude Code przerobić plik wideo na artykuł, karuzelę i rolki z napisami, z akceptacją fragmentów przed montażem. Wiesz, że proces idzie przez transkrypcję, esencję i pochodne, a publikację sprawdza człowiek.", "pomin": "Masz działający proces, w którym jeden materiał źródłowy rozchodzi się na pozostałe kanały, a człowiek sprawdza pochodne przed publikacją.", "dlaKogo": ["kazdy"], "bol": ["jeden-tekst-jeden-kanal", "powtarzalna-robota"], "obs": ["dystrybucja", "automatyzacja"], "wymaga": "Claude Code uruchomiony w terminalu w folderze materiału, surowy plik wideo (film albo nagrany odcinek podcastu); do b-rolli i muzyki klucz API Pexels w zmiennej środowiskowej", "gotowiec": "brak", "sw": "tak – masz surowy plik wideo (film albo nagrany odcinek podcastu) i Claude Code: artykuł na bloga i karuzela z tego nagrania oraz lista fragmentów na rolki do akceptacji i ich montaż z napisami", "poziom": "średni", "twin": "", "min": 26}, {"tytul": "Kontrola", "modul": "Moduł 3. Strategia treści metodą 8K", "id": "c57cdacd-92ca-459b-92d5-a25c26e47fe6", "czas": "6 min", "po": "Wiesz, jak kontrolować strategię na dwóch poziomach: ocena każdej jednostki treści względem wytycznych oraz KPI ilościowe i jakościowe w skali miesiąca lub kwartału. Wiesz, że każdą ocenę zapisujesz jako raport do późniejszych podsumowań.", "pomin": "Masz spisane kryteria oceny treści i co miesiąc podsumowujesz, ile jednostek spełnia wytyczne i ile wyszło zgodnie z planem.", "dlaKogo": ["kazdy"], "bol": ["nie-wiem-czy-dziala", "brak-strategii"], "obs": ["strategia-tresci", "analityka"], "wymaga": "Claude albo inny czat AI, skill do piętra „Kontrola” (załącznik pod lekcją w panelu: piramida-kontrola.zip), wytyczne z wcześniejszych pięter piramidy (klient, komunikat, wyróżnik, ton głosu marki)", "gotowiec": "brak", "sw": "nie", "poziom": "średni", "twin": "", "min": 6}, {"tytul": "[SEO] Meta title i meta description", "modul": "Use case'y", "id": "510c914b-94df-4173-bbb7-41cb9ba41895", "czas": "8 min", "po": "Masz w functions.php motywu potomnego fragment kodu, który wystawia meta description z wtyczki SEO przez REST API. Wiesz, jak zlecić Claude'owi uzupełnienie brakujących opisów z odstępami między zapytaniami.", "pomin": "Claude już odczytuje i zapisuje meta opisy na Twojej stronie przez API albo nie pracujesz na WordPressie.", "dlaKogo": ["kazdy"], "bol": ["reczna-publikacja", "powtarzalna-robota"], "obs": ["publikacja-wordpress", "seo"], "wymaga": "WordPress z dostępem do plików motywu (edytor motywu albo hosting), motyw potomny (lekcja tłumaczy, czym jest i jak go założyć), wtyczka SEO (w lekcji Rank Math), połączenie Claude'a z WordPressem przez REST API", "gotowiec": "brak", "sw": "tak – masz WordPressa z wtyczką SEO, motyw potomny i Claude'a połączonego ze stroną przez REST API: zrób kopię zapasową, wklej fragment kodu napisany przez Claude'a do functions.php i zleć uzupełnienie brakujących meta opisów", "poziom": "średni", "twin": "", "min": 8}, {"tytul": "[SEO] Content pruning (GSC + Topical Map Builder + WP)", "modul": "Use case'y", "id": "ae74e56e-ff8d-47b0-b411-3b9587f13812", "czas": "18 min", "po": "Wiesz, jak zrobić content pruning: analiza semantyczna strony w Topical Map Builderze plus dane z GSC, a z nich lista wpisów do zostawienia, aktualizacji, scalenia, przekierowania 301 albo usunięcia (410).", "pomin": "Nie masz strony z archiwum starych wpisów do uporządkowania.", "dlaKogo": ["kazdy"], "bol": ["stare-tresci-leza", "tresci-nie-rankuja"], "obs": ["seo"], "wymaga": "Claude Code, Topical Map Builder uruchomiony lokalnie (jeden z kroków to płatne zapytania do SERP-ów), połączenie Claude'a z Google Search Console (lekcja „Jak spiąć GSC z Claudem”), eksport CSV linków zewnętrznych (API GSC ich nie podaje), połączenie Claude'a z WordPressem do wdrożenia zmian; link do aplikacji jest w lekcji „Kontent, czyli skąd brać tematy”", "gotowiec": "apki/topical-map-builder", "sw": "tak – masz stronę z danymi w GSC, Topical Map Buildera uruchomionego lokalnie i Claude'a połączonego z GSC: zleć analizę domeny i odbierz listę wpisów z decyzją dla każdego (zostaje, aktualizacja, scalenie, usunięcie), bez wdrażania całego pruningu", "poziom": "zaawansowany", "twin": "", "min": 18}, {"tytul": "Analityka", "modul": "Use case'y", "id": "f25eb0fb-9682-4c70-bc06-e4cfe5f37e49", "czas": "4 min", "po": "Wiesz, że Claude połączony przez MCP z platformą sprzedażową i narzędziem do mailingu odpowie na pytania o klientów (kto kupił który produkt i w jakiej kolejności) i założy z wyników grupy odbiorców.", "pomin": "Już odpytujesz Claude'a o dane sprzedażowe i mailingowe przez MCP albo API.", "dlaKogo": ["kazdy"], "bol": ["raporty-recznie"], "obs": ["analityka"], "wymaga": "Claude Code (w lekcji w terminalu), połączenia MCP albo API z narzędziami, w których trzymasz dane o klientach – w lekcji Zanfia i MailerLite", "gotowiec": "brak", "sw": "tak – masz Claude'a połączonego przez MCP albo API z platformą sprzedażową i narzędziem do mailingu: zapytaj o część wspólną dwóch list klientów i zleć utworzenie grupy odbiorców z wyniku", "poziom": "średni", "twin": "", "min": 4}, {"tytul": "[SEO] Orphan pages + linkowanie wewnętrzne", "modul": "Use case'y", "id": "3d93af49-d1d3-4901-92b5-7c2e76e6f1a0", "czas": "8 min", "po": "Umiesz z eksportu osieroconych stron (CSV) zlecić Claude'owi plan linkowania wewnętrznego, wdrożenie go na stronie i walidację, czy wpisy nadal są osierocone.", "pomin": "Audyt strony nie pokazuje osieroconych stron, a linkowanie wewnętrzne masz ułożone tematycznie.", "dlaKogo": ["kazdy"], "bol": ["stare-tresci-leza", "tresci-nie-rankuja"], "obs": ["seo", "publikacja-wordpress"], "wymaga": "Claude Code, eksport CSV z listą osieroconych stron (w lekcji z darmowego konta Ahrefs), połączenie Claude'a z WordPressem (hasła aplikacji, REST API albo WP-CLI) z lekcji o podpinaniu WordPressa do Claude'a – bez połączenia dostajesz samą listę linków do ręcznego wdrożenia", "gotowiec": "brak", "sw": "tak – masz Claude'a połączonego z WordPressem i raport osieroconych stron w CSV: zleć plan linkowania w trybie planowania, sprawdź, czy linki wychodzą też poza osierocone wpisy, i puść wdrożenie z walidacją na końcu", "poziom": "średni", "twin": "", "min": 8}, {"tytul": "[SEO] Aktualizacja artykułów po dacie", "modul": "Use case'y", "id": "44b7da86-c71b-49bd-ac82-4935e0897e8d", "czas": "9 min", "po": "Umiesz zlecić Claude'owi przegląd strony pod kątem wpisów z nieaktualnymi datami i liczbami, aktualizację wskazanych wpisów oraz cykliczne zadanie, które przypomni o kolejnym przeglądzie.", "pomin": "Twoje treści nie zawierają danych, które zmieniają się z roku na rok (stawki, przepisy, rankingi).", "dlaKogo": ["kazdy"], "bol": ["stare-tresci-leza", "powtarzalna-robota"], "obs": ["seo", "automatyzacja"], "wymaga": "Claude Code, dostęp do treści strony przez mapę witryny albo REST API; do aktualizacji na żywo połączenie Claude'a z WordPressem – bez niego dostajesz listę wpisów i wytyczne zmian", "gotowiec": "skille/fact-checker", "sw": "tak – masz stronę z wpisami zawierającymi dane roczne: zleć w trybie planowania listę wpisów do aktualizacji z wytycznymi zmian, a przy połączeniu z WordPressem aktualizację kilku z nich", "poziom": "średni", "twin": "", "min": 9}, {"tytul": "[Sprzedaż] Formularz na stronie + n8n + scoring + mail", "modul": "Use case'y", "id": "9ccc39ec-8482-49b1-a8a1-2724aaffa155", "czas": "39 min", "po": "Masz formularz zapytań w HTML i CSS z webhookiem do n8n oraz workflow, który ocenia zgłoszenie modelem, wysyła klientowi mail z podsumowaniem i wstępną wyceną, a Tobie raport na Telegram. Wiesz, że decyzję o kliencie podejmuje człowiek.", "pomin": "nie dostajesz zapytań ofertowych od klientów albo na każde zgłoszenie od razu wychodzi u Ciebie odpowiedź z podsumowaniem, a Ty dostajesz ocenę leada.", "dlaKogo": ["freelancer", "agencja", "wlasciciel-firmy"], "bol": ["tresci-nie-sprzedaja", "powtarzalna-robota"], "obs": ["sprzedaz", "automatyzacja"], "wymaga": "n8n z opublikowanym workflow (produkcyjny adres webhooka); model lub narzędzie AI do zakodowania formularza (w lekcji ChatGPT i Antigravity); poświadczenia w n8n do Gemini, Gmaila i Telegrama (z chat ID); miejsce na formularz: WordPress z dostępem do plików motywu albo bezpłatne konto Netlify; opcjonalnie Perplexity", "gotowiec": "brak", "sw": "tak – przyjmujesz zapytania od klientów i masz n8n z poświadczeniami do Gmaila, Telegrama i modelu językowego: układasz pytania z jednym dyskwalifikującym, zlecasz modelowi formularz z webhookiem, trybem testowym i checkboxem o przetwarzaniu danych przez systemy AI, wrzucasz go na Netlify i spinasz ocenę, mail i raport", "poziom": "średni", "twin": "", "min": 39}, {"tytul": "[Content] Raportowanie", "modul": "Use case'y", "id": "73e4373c-3835-4775-b592-89e2e0d54836", "czas": "6 min", "po": "Wiesz, jak jednym poleceniem dostać od Claude'a zestawienie prac wykonanych dla strony w danym miesiącu z rozliczeniem według stawki oraz raport skuteczności kreacji reklamowych z Meta Ads przez MCP.", "pomin": "Nie raportujesz nikomu wykonanych prac ani wyników kampanii.", "dlaKogo": ["agencja", "freelancer", "in-house"], "bol": ["raporty-recznie"], "obs": ["analityka"], "wymaga": "Claude Code w projekcie, w którym prowadzisz prace dla strony; do raportu z reklam połączenie MCP z Meta Ads", "gotowiec": "brak", "sw": "tak – prowadzisz prace dla strony w Claude Code albo masz połączenie MCP z Meta Ads: poproś o zestawienie prac z ostatniego miesiąca albo o raport kreacji z wybranego okresu (CTR kontra sprzedaż)", "poziom": "średni", "twin": "", "min": 6}, {"tytul": "[Content] Szybki lead magnet", "modul": "Use case'y", "id": "884a8064-f788-41ce-a980-421771ca7bcb", "czas": "10 min", "po": "Umiesz zrobić e-booka jako lead magnet: raporty z trybu research w Claude jako wsad, potem plan, treść, humanizacja skillem i PDF w kolorach marki. Wiesz, że research sięga tylko do tego, co jest w internecie.", "pomin": "Nie zbierasz kontaktów przez materiały do pobrania i tego nie planujesz.", "dlaKogo": ["kazdy"], "bol": ["tresci-nie-sprzedaja", "pisanie-zjada-czas"], "obs": ["sprzedaz", "pisanie-tresci"], "wymaga": "Claude z trybem research w czacie, Claude Code ze skillem humanizacji, kolory marki do PDF-a, wiedza o kliencie i jego problemach z modułu o strategii treści", "gotowiec": "skille/humanizacja", "sw": "tak – wiesz, kto jest Twoim klientem i z czym się mierzy: zleć research tematu, pobierz go jako Markdown, każ Claude'owi zaplanować i napisać z niego e-booka ze skillem humanizacji i wyeksportować PDF w Twoich kolorach", "poziom": "start", "twin": "", "min": 10}, {"tytul": "[Case study] Strona z wizytówkami - 1,28 mln rekordów KRS, 7500 podmiotów, 3500 podstron, jeden kurs", "modul": "Use case'y", "id": "208227cc-78d5-4f98-8790-28d9c8287905", "czas": "21 min", "po": "Wiesz, jak przebiega budowa katalogu firm z jednej branży: dane z rejestrów publicznych przez API, architektura informacji w trybie planowania, strona w Astro na Vercelu, mapy z Google Places i treści podstron w osobnej sesji.", "pomin": "Nie planujesz katalogu firm ani serwisu z wieloma podstronami generowanymi z danych.", "dlaKogo": ["kazdy"], "bol": ["nie-umiem-kodowac"], "obs": ["wlasne-narzedzia", "seo"], "wymaga": "Claude Code, domena, konta GitHub i Vercel, klucz API do hurtowni danych CEIDG (wydawany na wniosek), projekt w Google Cloud z włączonym Places API (klucz w pliku ze zmiennymi środowiskowymi, poza repozytorium)", "gotowiec": "brak", "sw": "nie", "poziom": "zaawansowany", "twin": "", "min": 21}, {"tytul": "Wstęp", "modul": "Bonus. Slopkiller, czyli przestań poprawiać po AI", "id": "dbcdb419-4150-429f-b7dc-856e6952e531", "czas": "1 min", "po": "Wiesz, że to wprowadzenie do minikursu: zapowiada powtarzalny proces poprawiania treści z AI zamiast jednego prompta pod konkretny model i prosi, żeby każdy krok robić równolegle z nagraniem.", "pomin": "chcesz od razu przejść do lekcji roboczych – wstęp niczego nie konfiguruje ani nie pokazuje.", "dlaKogo": ["kazdy"], "bol": ["tekst-brzmi-jak-ai"], "obs": ["pisanie-tresci"], "wymaga": "nic", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 1}, {"tytul": "Zanim Zaczniesz - Ważne kwestie techniczne", "modul": "Bonus. Slopkiller, czyli przestań poprawiać po AI", "id": "4abd0608-7b16-4370-941b-611b3979526f", "czas": "6 min", "po": "Wiesz, jak dostać się do repozytorium z materiałami minikursu (konto GitHub, przyjęte zaproszenie) i jak zlecić Claude'owi instalację skilli z linku. Wiesz, że obce skille i pliki sprawdzasz przed wgraniem.", "pomin": "masz przyjęte zaproszenie do repozytorium minikursu, zainstalowane skille i nawyk sprawdzania pobranych plików pod kątem ukrytych instrukcji.", "dlaKogo": ["kazdy"], "bol": ["nie-wiem-od-czego-zaczac", "boje-sie-o-dane"], "obs": ["fundamenty-claude"], "wymaga": "konto GitHub (bezpłatne); zaproszenie do repozytorium minikursu wysyłane po zakupie (według lekcji wygasa po 7 dniach); aplikacja Claude na desktopie do instalacji z linku – same skille i prompty da się wkleić do innego modelu", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 6}, {"tytul": "Lekcja 1. Naucz AI mówić Twoim głosem", "modul": "Bonus. Slopkiller, czyli przestań poprawiać po AI", "id": "41c463a0-67bf-4810-b427-def7d3093ed3", "czas": "24 min", "po": "Masz reprezentatywną próbkę własnych tekstów i wynik stylometrii: raport analityczny, style guide i prompt systemowy albo skill piszący Twoim stylem. Umiesz przepuścić przez niego gotowy tekst.", "pomin": "masz opis własnego stylu zbudowany na wybranej próbce tekstów i model pisze nim teksty do drobnych poprawek.", "dlaKogo": ["kazdy"], "bol": ["tekst-brzmi-jak-ai"], "obs": ["pisanie-tresci"], "wymaga": "próbka własnych tekstów lub transkrypcji (według skilla minimum 10 000 słów, optimum 30 000); Claude na desktopie albo inny model językowy; skill `stylometria` (jest w repo kursu i w repozytorium Slopkillera)", "gotowiec": "skille/stylometria", "sw": "tak – masz co najmniej 10 000 słów własnych tekstów lub transkrypcji (blog, YouTube, eksport danych z LinkedIna): zebrać i oczyścić próbkę, puścić /stylometria i przepisać jeden tekst otrzymanym stylem", "poziom": "start", "twin": "", "min": 24}, {"tytul": "Lekcja 2. Usuń cechy AI z tekstu", "modul": "Bonus. Slopkiller, czyli przestań poprawiać po AI", "id": "cb196c27-6544-4887-af3b-692e42ad62d1", "czas": "15 min", "po": "Umiesz przepuścić tekst przez /humanizacja i odczytać wynik: audyt AI-izmów, tekst po humanizacji i listę braków do uzupełnienia przez autora. Wiesz, kiedy humanizować przed nadaniem stylu, a kiedy po.", "pomin": "masz prompt lub skill do humanizacji dopasowany do modelu, którym generujesz teksty, i sprawdzasz fakty przed publikacją.", "dlaKogo": ["kazdy"], "bol": ["tekst-brzmi-jak-ai"], "obs": ["pisanie-tresci"], "wymaga": "tekst wygenerowany przez AI; Claude albo inny model językowy; skill `humanizacja` (jest w repo kursu i w repozytorium Slopkillera)", "gotowiec": "skille/humanizacja", "sw": "tak – masz tekst z AI przed publikacją: przepuścić go przez /humanizacja, uzupełnić braki wskazane w części „wsad autorski” i sprawdzić fakty", "poziom": "start", "twin": "", "min": 15}, {"tytul": "Lekcja 3. Audyt tekstu", "modul": "Bonus. Slopkiller, czyli przestań poprawiać po AI", "id": "a8a2c944-54f0-4006-a472-cc227e33c09d", "czas": "19 min", "po": "Umiesz zderzyć tekst z własnymi wytycznymi (brief, checklista QA) w modelu językowym i puścić audyt perswazji na landingu. Wiesz, że zalecenia audytu odsiewasz, bo model nie zna kontekstu firmy.", "pomin": "masz checklistę wymagań dla tekstów i sprawdzasz nią każdy tekst przed publikacją, także zlecany na zewnątrz.", "dlaKogo": ["kazdy"], "bol": ["nie-wiem-czy-dziala", "tresci-nie-sprzedaja"], "obs": ["pisanie-tresci", "sprzedaz"], "wymaga": "gotowy tekst albo adres URL landingu; Claude albo inny model językowy; skill `audyt-perswazji` z repozytorium Slopkillera (osobne zaproszenie na GitHubie, instrukcja w lekcji „Zanim Zaczniesz - Ważne kwestie techniczne”)", "gotowiec": "brak", "sw": "tak – masz opublikowany landing albo inny tekst sprzedażowy i zainstalowany skill `audyt-perswazji`: puścić audyt, przejść listę poprawek i wdrożyć te, które pasują do Twojej oferty", "poziom": "start", "twin": "", "min": 19}, {"tytul": "Lekcja 4. Wyróżnik marki", "modul": "Bonus. Slopkiller, czyli przestań poprawiać po AI", "id": "5eb4bec9-28de-4b1e-b0dc-c99f9af6261f", "czas": "12 min", "po": "Masz dokument z wyróżnikiem marki, spisany w wywiadzie ze skillem, który odrzuca ogólniki i żąda dowodów. Wiesz, że dokładasz go do kontekstu narzędzia AI i do zleceń dla wykonawców.", "pomin": "masz spisane i stosowane pozycjonowanie (po co firma działa, czym różni się od konkurencji, jak to udowadnia) i podajesz je modelowi jako kontekst.", "dlaKogo": ["kazdy"], "bol": ["brak-strategii", "nie-znam-klienta"], "obs": ["strategia-tresci"], "wymaga": "skill `wyroznik-marki` z repozytorium Slopkillera (osobne zaproszenie na GitHubie, instrukcja w lekcji „Zanim Zaczniesz - Ważne kwestie techniczne”); Claude albo inny model językowy", "gotowiec": "brak", "sw": "tak – masz zainstalowany skill `wyroznik-marki` i znasz odpowiedzi na pytania o własną firmę: przejść wywiad do końca i dodać powstały dokument do kontekstu swojego narzędzia AI", "poziom": "start", "twin": "", "min": 12}, {"tytul": "Lekcja 5. Audyt konkurencji", "modul": "Bonus. Slopkiller, czyli przestań poprawiać po AI", "id": "7acc6f1f-2829-4fff-9a3e-f4a19c42e4f0", "czas": "17 min", "po": "Umiesz zebrać świeże treści konkurenta (posty z LinkedIna, transkrypcje z YouTube'a) i puścić na nich porównanie z konkurentem. Masz raport: kto wygrywa w ośmiu wymiarach i czego konkurent nie powie o sobie.", "pomin": "masz aktualne porównanie własnych treści z treściami konkurentów i wiesz, na jakim tle się wyróżniasz.", "dlaKogo": ["kazdy"], "bol": ["nie-znam-klienta", "brak-strategii"], "obs": ["strategia-tresci"], "wymaga": "lista konkurentów (z wywiadu w „Lekcja 4. Wyróżnik marki” albo z trybu Research w Claude); Claude na desktopie; skill `porownanie-z-konkurentem` z repozytorium Slopkillera (osobne zaproszenie na GitHubie, instrukcja w lekcji „Zanim Zaczniesz - Ważne kwestie techniczne”); do postów z LinkedIna wtyczka LinkedIn Content Grab z tego samego repozytorium, a do Instagrama i TikToka konto Apify z kluczem API (płatne)", "gotowiec": "brak", "sw": "tak – znasz jednego konkurenta publikującego na YouTubie lub LinkedInie i masz zainstalowany skill `porownanie-z-konkurentem`: pobrać jego ostatnie treści i puścić porównanie", "poziom": "średni", "twin": "„[Slopkiller] Lekcja 5. Audyt konkurencji” (Moduł 3. Strategia treści metodą 8K)", "min": 17}, {"tytul": "Bonus. Formaty treści", "modul": "Bonus. Slopkiller, czyli przestań poprawiać po AI", "id": "4b31aec6-fcb4-49dc-aab6-d0c57eaa04de", "czas": "10 min", "po": "Umiesz z deep researchu w NotebookLM wyciągnąć wymagania dla formatu treści (w lekcji: mail do newslettera) i zamienić je w prompt, własnego GPT-a albo skill, który pisze w tym formacie.", "pomin": "masz prompty lub skille zbudowane na spisanych wymaganiach dla każdego formatu, w którym publikujesz.", "dlaKogo": ["kazdy"], "bol": ["tekst-brzmi-jak-ai", "tresci-nie-sprzedaja"], "obs": ["pisanie-tresci"], "wymaga": "NotebookLM z funkcją deep research; ChatGPT z możliwością tworzenia własnych GPT-ów albo Claude lub Gemini; prompt o pisaniu promptów dla używanego modelu (w lekcji użyty bez wskazania źródła)", "gotowiec": "brak", "sw": "tak – masz format, w którym regularnie publikujesz (np. newsletter), oraz dostęp do NotebookLM i ChatGPT: zrobić research wymagań, zbudować z nich prompt lub własnego GPT-a i porównać wynik z gołym modelem", "poziom": "start", "twin": "", "min": 10}, {"tytul": "Bonus. Odwróć wektor", "modul": "Bonus. Slopkiller, czyli przestań poprawiać po AI", "id": "24e0ab35-9c09-4d66-a141-57678e5cfd82", "czas": "6 min", "po": "Wiesz, że proces z minikursu (ton głosu, wyróżnik, luki w komunikacji) da się wykonać dla klienta albo jako mikroaudyt w PDF dla potencjalnego klienta, wysłany w pierwszej wiadomości bez oferty.", "pomin": "nie tworzysz treści dla klientów i nie szukasz zleceń.", "dlaKogo": ["freelancer", "agencja"], "bol": ["tresci-nie-sprzedaja"], "obs": ["sprzedaz"], "wymaga": "„Lekcja 1. Naucz AI mówić Twoim głosem” i „Lekcja 4. Wyróżnik marki” (proces powtarzany na materiałach klienta); wtyczka LinkedIn Content Grab z repozytorium Slopkillera", "gotowiec": "brak", "sw": "nie", "poziom": "średni", "twin": "", "min": 6}, {"tytul": "Wstęp", "modul": "Jak pisać lepsze artykuły z AI", "id": "c30725e2-a68a-48d9-8b0a-926fc7b925ed", "czas": "4 min", "po": "Wiesz, że to wprowadzenie do minikursu: dlaczego masowa automatyzacja treści bywa ryzykowna na nowych domenach i w branżach YMYL oraz że kolejne lekcje pokazują drogę pośrednią między automatem a pisaniem ręcznym.", "pomin": "Znasz ryzyko masowej publikacji treści z automatu i chcesz od razu przejść do kroków procesu.", "dlaKogo": ["kazdy"], "bol": ["pisanie-zjada-czas"], "obs": ["pisanie-tresci"], "wymaga": "nic", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 4}, {"tytul": "Lekcja 1. Wsad", "modul": "Jak pisać lepsze artykuły z AI", "id": "b473f329-1af3-4845-9a92-81e8548da658", "czas": "4 min", "po": "Wiesz, skąd wziąć wsad do artykułu: deep research w Perplexity i Gemini (albo w innym narzędziu) z prośbą o statystyki, dane i case studies, zebrany w jednym pliku bez przesadnej długości.", "pomin": "Przed pisaniem zbierasz już dla modelu research z danymi i źródłami w jednym pliku.", "dlaKogo": ["kazdy"], "bol": ["pisanie-zjada-czas"], "obs": ["pisanie-tresci"], "wymaga": "narzędzie z trybem deep research – w lekcji Perplexity Pro i Gemini, jako zamienniki ChatGPT, Kimi i Genspark", "gotowiec": "brak", "sw": "tak – masz temat artykułu i dostęp do narzędzia z deep research: puść research z prośbą o statystyki i dane i zapisz wynik w jednym pliku jako wsad dla modelu", "poziom": "start", "twin": "", "min": 4}, {"tytul": "Lekcja 2. Struktura", "modul": "Jak pisać lepsze artykuły z AI", "id": "b573fa00-45aa-4abc-8fe4-4c980a46a467", "czas": "6 min", "po": "Umiesz zamienić research w outline artykułu (encje, frazy, nagłówki, wytyczne do information gain) i w nowym czacie wygenerować z niego pierwszą wersję tekstu. Wiesz, że outline służy też jako brief dla copywritera.", "pomin": "Piszesz już z outline'u opartego na researchu i encjach, a nie z jednego polecenia.", "dlaKogo": ["kazdy"], "bol": ["pisanie-zjada-czas", "tresci-nie-rankuja"], "obs": ["pisanie-tresci", "seo"], "wymaga": "research z lekcji „Lekcja 1. Wsad”, czat AI, w którym ustawisz własnego agenta z poleceniem systemowym i wyszukiwaniem w sieci (w lekcji na modelu Gemini)", "gotowiec": "brak", "sw": "tak – masz research z lekcji „Lekcja 1. Wsad” i czat AI, w którym ustawisz agenta do outline'u według opisu z lekcji: zrób outline i w nowym czacie wygeneruj z niego pierwszą wersję artykułu", "poziom": "start", "twin": "", "min": 6}, {"tytul": "Lekcja 3. Humanizacja", "modul": "Jak pisać lepsze artykuły z AI", "id": "71ca3ed3-cb10-41ef-8218-51006a2a4540", "czas": "4 min", "po": "Wiesz, że pierwszą wersję tekstu przepuszcza się przez osobnego agenta do humanizacji (bez wyszukiwania w sieci, z poleceniem zachowania treści) i jak z researchu zrobić infografikę w Gemini.", "pomin": "Humanizujesz już teksty własnym agentem albo skillem.", "dlaKogo": ["kazdy"], "bol": ["tekst-brzmi-jak-ai"], "obs": ["pisanie-tresci"], "wymaga": "tekst z lekcji „Lekcja 2. Struktura”, czat AI z własnym agentem do humanizacji (lekcja nie pokazuje jego instrukcji), Gemini do infografiki", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 4}, {"tytul": "Lekcja 4. Optymalizacja pod SEO", "modul": "Jak pisać lepsze artykuły z AI", "id": "84d27f95-6de4-4b71-baaf-ef6b6783e0b9", "czas": "4 min", "po": "Umiesz sprawdzić tekst w edytorze NeuronWritera, skopiować nieużyte pojęcia i zlecić modelowi przepisanie tekstu z ich wstawieniem. Wiesz, że wynik w narzędziu idzie za jakością tekstu, a nie odwrotnie.", "pomin": "Optymalizujesz już teksty w NeuronWriterze albo podobnym narzędziu i dostawiasz brakujące pojęcia po napisaniu.", "dlaKogo": ["kazdy"], "bol": ["tresci-nie-rankuja"], "obs": ["seo", "pisanie-tresci"], "wymaga": "konto NeuronWriter (klucz API do automatyzacji w n8n jest w planie Gold), zhumanizowany tekst z lekcji „Lekcja 3. Humanizacja”", "gotowiec": "brak", "sw": "tak – masz konto NeuronWriter i gotowy tekst: wklej go do edytora razem z tytułem i meta description, skopiuj nieużyte pojęcia i zleć modelowi przepisanie tekstu z ich wstawieniem", "poziom": "start", "twin": "", "min": 4}, {"tytul": "Lekcja 5. Wzbogacenie tekstu", "modul": "Jak pisać lepsze artykuły z AI", "id": "855bd66b-c2e8-4dc2-b1dc-0b8503705ec7", "czas": "7 min", "po": "Umiesz podnieść information gain i effort score tekstu: dołożyć case studies wyszukane w Perplexity i złożyć infografikę z danych z researchu w Gammie albo Gensparku, sklejoną w Figmie w jeden plik.", "pomin": "Dodajesz już do artykułów własne infografiki i przykłady spoza pierwszej wersji tekstu.", "dlaKogo": ["kazdy"], "bol": ["tresci-nie-rankuja"], "obs": ["pisanie-tresci", "seo"], "wymaga": "research z lekcji „Lekcja 1. Wsad”, Perplexity, narzędzie do slajdów (Gamma albo Genspark), Figma do sklejenia grafik", "gotowiec": "brak", "sw": "tak – masz research z danymi i statystykami: zleć modelowi szkic infografiki na kilka slajdów, wygeneruj je w Gammie albo Gensparku i sklej w Figmie w jeden plik graficzny", "poziom": "start", "twin": "", "min": 7}, {"tytul": "Lekcja 6. Co jeszcze?", "modul": "Jak pisać lepsze artykuły z AI", "id": "314e73d3-13a9-4a95-8784-874de247c437", "czas": "8 min", "po": "Wiesz, czym jeszcze wzmocnić artykuł: własne case studies i dane, cytaty ekspertów sprawdzone fact-checkiem, linki z własnych social mediów i newslettera, badania naukowe i orzeczenia.", "pomin": "Wzbogacasz już teksty własnymi danymi, opiniami klientów i zweryfikowanymi cytatami.", "dlaKogo": ["kazdy"], "bol": ["tresci-nie-rankuja", "tekst-brzmi-jak-ai"], "obs": ["pisanie-tresci", "seo"], "wymaga": "Perplexity i Genspark (moduł fact-check) do wyszukania i weryfikacji cytatów; pozostałe wskazówki nie wymagają narzędzi", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 8}, {"tytul": "Lekcja 7. Artykuły na strzała w Claude Code", "modul": "Jak pisać lepsze artykuły z AI", "id": "63aa00cb-0f9f-4301-9d23-fcab243ab2c2", "czas": "9 min", "po": "Masz w Claude Code agenta zbudowanego z plików dołączonych do minikursu, który przeprowadza cały proces od tematu do tekstu, na strzała albo z akceptacją po drodze. Wiesz, czym różni się skill od agenta.", "pomin": "Masz już agenta, który prowadzi artykuł od researchu do gotowego tekstu.", "dlaKogo": ["kazdy"], "bol": ["pisanie-zjada-czas", "powtarzalna-robota"], "obs": ["pisanie-tresci", "automatyzacja"], "wymaga": "Claude Code (aplikacja desktopowa), załącznik pod lekcją w panelu (Pisz z AI Claude StarterPack.zip) oraz załączniki spod lekcji „Lekcja 4. Optymalizacja pod SEO” (paczka skilli patentowych, notatki, e-book)", "gotowiec": "brak", "sw": "tak – masz Claude Code i pobrane załączniki spod tej lekcji i spod lekcji „Lekcja 4. Optymalizacja pod SEO”: wrzuć je do rozmowy, zleć w trybie planowania zbudowanie samowystarczalnego agenta i puść nim testowy artykuł", "poziom": "średni", "twin": "", "min": 9}, {"tytul": "Outro", "modul": "Jak pisać lepsze artykuły z AI", "id": "4d272138-bde4-4454-ac24-6b53ccb97c39", "czas": "2 min", "po": "Wiesz, że to podsumowanie minikursu: przypomnienie etapów procesu i wskazówki na koniec – więcej człowieka w tekście, sprawdzanie tekstów przed publikacją, pisanie dla czytelnika.", "pomin": "Nie potrzebujesz podsumowania – lekcja nie wnosi nowych kroków.", "dlaKogo": ["kazdy"], "bol": ["pisanie-zjada-czas"], "obs": ["pisanie-tresci"], "wymaga": "nic", "gotowiec": "brak", "sw": "nie", "poziom": "start", "twin": "", "min": 2}];
+const WERSJA = "2026-12-02";
+const KURS = "https://daniel-bartosiewicz.zanfia.co/app/courses/prod_Ur1eYt5KtMu0s7?lesson=";
+const REPO = "https://github.com/dbest-content-hcm/hcm-materialy";
+const REPO_SK = "https://github.com/dbest-content-hcm/slopkiller-materialy";
+const KEY = "hcm-od-czego-zaczac-v1";
+
+/* ---------- słowniki ---------- */
+const BOL = {
+  "nie-wiem-od-czego-zaczac":"mam narzędzie i kurs, ale nie mam pierwszego kroku",
+  "nie-wiem-co-claude-potrafi":"znam czat, ale nie wiem, co Claude zrobi na plikach, z podpiętymi narzędziami i agentami",
+  "claude-gubi-kontekst":"kończą mi się limity, Claude zapomina ustalenia, w plikach mam bałagan",
+  "boje-sie-o-dane":"nie wiem, co z kluczami, hasłami i dostępem agenta do plików klientów",
+  "pisanie-zjada-czas":"teksty powstają ręcznie albo metodą kopiuj-wklej z czatu",
+  "tekst-brzmi-jak-ai":"poprawiam po modelu, tekst jest sztuczny i nie brzmi jak ja",
+  "nie-wiem-o-czym-pisac":"nie mam tematów ani planu",
+  "brak-strategii":"publikuję bez celu i planu, każdy tekst to osobna akcja",
+  "nie-znam-klienta":"nie wiem, do kogo piszę ani czym różnię się od konkurencji",
+  "nie-wiem-czy-dziala":"nie mierzę, czy treści coś dają, i nie mam kryteriów oceny tekstu",
+  "tresci-nie-rankuja":"nikt nie znajduje moich treści w Google ani w wyszukiwarkach AI",
+  "stare-tresci-leza":"mam stare wpisy i nie wiem, które aktualizować, a które zdjąć",
+  "reczna-publikacja":"wklejam do WordPressa, ręcznie dodaję linki, opisy i grafiki",
+  "jeden-tekst-jeden-kanal":"piszę artykuł i na tym koniec, nic z niego dalej nie robię",
+  "tresci-nie-sprzedaja":"jest ruch, ale nie ma zapytań, leadów ani listy mailowej",
+  "raporty-recznie":"raporty i analizy klikam ręcznie z kilku narzędzi",
+  "powtarzalna-robota":"co tydzień robię te same kroki i chcę je komuś oddać",
+  "nie-umiem-kodowac":"chcę własne narzędzie albo automatyzację, ale boję się technikaliów"
+};
+const ROLE = [
+  ["wlasciciel-firmy","Dla własnej firmy"],
+  ["agencja","Dla klientów, prowadzę agencję"],
+  ["freelancer","Dla klientów, pracuję solo"],
+  ["in-house","W zespole u jednego pracodawcy"]
+];
+const CELE = [
+  ["ruch","Więcej ruchu na stronie"],
+  ["zapytania","Więcej zapytań od klientów"],
+  ["czas","Krótszy czas robienia treści"],
+  ["usluga","Nowa usługa, którą sprzedam klientom"],
+  ["porzadek","Porządek w tym, co już mam"],
+  ["inny","Coś innego"]
+];
+const CEL_OBS = {
+  ruch:["seo","strategia-tresci","pisanie-tresci"],
+  zapytania:["sprzedaz","strategia-tresci","dystrybucja"],
+  czas:["pisanie-tresci","automatyzacja","publikacja-wordpress"],
+  usluga:["automatyzacja","wlasne-narzedzia","integracje","analityka"],
+  porzadek:["fundamenty-claude","strategia-tresci","seo"],
+  inny:[]
+};
+const OBS_ETAP = {
+  "fundamenty-claude":"Claude, który zna Twoją firmę i nie gubi ustaleń",
+  "integracje":"Claude podpięty do Twoich narzędzi",
+  "pisanie-tresci":"teksty z Claude'em bez poprawiania po AI",
+  "seo":"treści, które znajdzie Google i wyszukiwarki AI",
+  "strategia-tresci":"plan treści oparty na kliencie i konkurencji",
+  "publikacja-wordpress":"publikacja na WordPressie bez wklejania",
+  "automatyzacja":"powtarzalna robota oddana automatom",
+  "analityka":"raporty i dane bez klikania po panelach",
+  "dystrybucja":"jeden tekst rozpisany na kilka kanałów",
+  "sprzedaz":"treści, które zbierają zapytania i maile",
+  "wlasne-narzedzia":"własne małe narzędzia zrobione z Claude'em"
+};
+const NARZ = [
+  ["wp","WordPress"],["gsc","Google Search Console"],["nw","NeuronWriter (plan Gold z API)"],["n8n","n8n"],["ga","Google Analytics"]
+];
+const NARZ_STAN = [["podpiete","podpięte do Claude'a"],["osobno","używam osobno"],["brak","nie mam"]];
+const KANALY = [
+  ["wp","Blog na WordPressie"],["blog","Blog na innym systemie"],["newsletter","Newsletter"],["linkedin","LinkedIn"],
+  ["yt","YouTube albo podcast"],["sklep","Sklep internetowy"],["nigdzie","Jeszcze nigdzie, zaczynam"]
+];
+const CZAS = [["60","Do godziny"],["120","1–2 godziny"],["300","3–5 godzin"],["600","Więcej niż 5 godzin"]];
+const OGR = [
+  ["bez-ai","Klient nie zgadza się na AI"],
+  ["dane","Dane klientów nie mogą opuścić firmy"],
+  ["ekspert","Każdy tekst zatwierdza prawnik albo ekspert"],
+  ["brak","Nie mam takich ograniczeń"]
+];
+const POZ = ["start","średni","zaawansowany"];
+const NIE_MA_CC = a => a.claude==="brak" || a.claude==="czat";
+
+/* ---------- pytania ---------- */
+const MODULY = [...new Set(MAPA.map(k=>k.modul))];
+const Q = [
+  {id:"claude", t:"Jak dziś pracujesz z Claude'em?", typ:"radio", opts:[
+    ["brak","Nie mam jeszcze płatnego Claude'a"],
+    ["czat","Używam czatu w przeglądarce albo w aplikacji, Claude Code jeszcze nie"],
+    ["poczatki","Mam Claude Code, dopiero zaczynam"],
+    ["codziennie","Pracuję w Claude Code na co dzień"]]},
+  {id:"claudemd", t:"Czy Claude ma u Ciebie plik CLAUDE.md z Twoją treścią: kim jesteś, co robi firma, jak ma pracować?", typ:"radio",
+    skip:a=>!!a.claude && NIE_MA_CC(a), opts:[["tak","Tak, z moją własną treścią"],["nie","Nie"],["nie-wiem","Nie wiem, co to jest"]]},
+  {id:"skille", t:"Masz własne skille albo agentów?", h:"Liczą się tylko Twoje własne. Gotowe, np. z repo kursu, to druga odpowiedź.", typ:"radio",
+    skip:a=>!!a.claude && NIE_MA_CC(a), opts:[["wlasne","Tak, mam własne"],["gotowe","Tylko gotowe, np. z repo kursu"],["nie","Nie mam żadnych"]]},
+  {id:"narz", t:"Których narzędzi używasz przy treściach?", h:"Podpięte do Claude'a to takie, z których Claude sam pobiera dane albo w nich publikuje.", typ:"matrix"},
+  {id:"env", t:"Czy Claude ma zablokowany dostęp do plików z hasłami i kluczami (np. .env)?", typ:"radio",
+    skip:a=>!!a.narz && !podpiete(a).length, opts:[["tak","Tak, mam regułę, która blokuje te pliki"],["nie","Nie"],["nie-wiem","Nie wiem"]]},
+  {id:"obejrzane", t:"Które lekcje kursu masz już za sobą?", h:"Rozwiń moduł i zaznacz obejrzane. Jeśli żadnej, kliknij od razu „Dalej”.", typ:"lessons"},
+  {id:"rola", t:"Dla kogo robisz treści?", typ:"radio", opts:ROLE},
+  {id:"firma", t:"Czym zajmuje się firma, dla której te treści powstają?", h:"Jednym zdaniem: co sprzedaje i komu.", typ:"firma"},
+  {id:"cel", t:"Co ma się zmienić w ciągu 90 dni dzięki temu kursowi?", h:"Wybierz jedną rzecz. Resztę dopiszesz w polu niżej.", typ:"cel"},
+  {id:"tydzien", t:"Na co przy treściach poszło Ci w ostatnim tygodniu najwięcej czasu?", h:"Pisz po swojemu. To trafi do pliku dla Claude'a.", typ:"text", opt:true},
+  {id:"wkurza", t:"Co Cię w tej robocie najbardziej wkurza?", typ:"text", opt:true},
+  {id:"bol", t:"Co z tej listy pasuje do Ciebie?", h:"Zaznacz najwyżej trzy rzeczy.", typ:"bol"},
+  {id:"najbol", t:"Która z tych rzeczy dokucza Ci najbardziej?", h:"Od tej odpowiedzi zależy kolejność lekcji.", typ:"najbol", skip:a=>!!a.bol && a.bol.length<2},
+  {id:"kanaly", t:"Gdzie publikujesz treści?", h:"Możesz zaznaczyć kilka.", typ:"kanaly"},
+  {id:"proces", t:"Jak dziś powstaje jeden tekst, od pomysłu do publikacji?", h:"Dwie–trzy linijki wystarczą.", typ:"text", opt:true,
+    skip:a=>!!a.kanaly && a.kanaly.includes("nigdzie")},
+  {id:"czas", t:"Ile czasu w tygodniu realnie masz na kurs?", typ:"radio", opts:CZAS},
+  {id:"ogr", t:"Czy jest coś, czego nie możesz robić z AI?", typ:"ogr"}
+];
+
+/* ---------- stan ---------- */
+let A = {}; let hist = []; let cur = 0;
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify({A,hist,cur})); }catch(e){} };
+const podpiete = a => NARZ.filter(([k])=>(a.narz||{})[k]==="podpiete").map(([k])=>k);
+const mam = (a,k) => ["podpiete","osobno"].includes((a.narz||{})[k]);
+
+function visible(i){ const q=Q[i]; return !(q.skip && q.skip(A)); }
+function nextIdx(i){ for(let j=i+1;j<Q.length;j++) if(visible(j)) return j; return -1; }
+function countVisible(){ return Q.filter((q,i)=>visible(i)).length; }
+
+function render(){
+  const q = Q[cur]; const f = $("#qform"); $("#err").textContent="";
+  const pos = hist.length+1, all = countVisible();
+  $("#meta").textContent = `Pytanie ${pos} z ${all}`;
+  $("#bar").style.width = Math.round((pos-1)/all*100)+"%";
+  $("#back").disabled = hist.length===0;
+  let h = `<fieldset><legend class="q-title" id="qt">${esc(q.t)}</legend>${q.h?`<p class="q-help">${esc(q.h)}</p>`:""}`;
+  const v = A[q.id];
+  if(q.typ==="radio"){
+    h += q.opts.map(([k,l])=>`<label class="opt"><input type="radio" name="r" value="${k}" ${v===k?"checked":""}><span>${esc(l)}</span></label>`).join("");
+  } else if(q.typ==="matrix"){
+    const st = v||{};
+    h += `<table class="matrix"><thead><tr><th scope="col"><span class="hidden">Narzędzie</span></th>${NARZ_STAN.map(([,l])=>`<th scope="col">${esc(l)}</th>`).join("")}</tr></thead><tbody>`;
+    h += NARZ.map(([k,l])=>`<tr><th scope="row">${esc(l)}</th>${NARZ_STAN.map(([s,sl])=>`<td><input type="radio" name="n-${k}" value="${s}" aria-label="${esc(l)}: ${esc(sl)}" ${(st[k]||"brak")===s?"checked":""}></td>`).join("")}</tr>`).join("");
+    h += `</tbody></table>`;
+  } else if(q.typ==="lessons"){
+    const ob = new Set(v||[]);
+    h += MODULY.map(m=>{
+      const ks = MAPA.filter(k=>k.modul===m);
+      const n = ks.filter(k=>ob.has(k.id)).length;
+      return `<details class="mod" ${n?"open":""}><summary>${esc(m)} <span class="mono" style="color:var(--dim)">(${ks.length})</span></summary><div class="lst">${
+        ks.map(k=>`<label><input type="checkbox" name="l" value="${k.id}" ${ob.has(k.id)?"checked":""}><span>${esc(k.tytul)}</span></label>`).join("")}</div></details>`;
+    }).join("");
+  } else if(q.typ==="firma"){
+    const fv = v||{};
+    h += `<label class="field" for="f-opis">Firma i oferta</label><input type="text" id="f-opis" value="${esc(fv.opis)}" placeholder="np. biuro rachunkowe dla małych firm z Trójmiasta">`;
+    if(["agencja","freelancer"].includes(A.rola))
+      h += `<label class="field" for="f-kl">Ilu klientów obsługujesz naraz i czy są z jednej branży?</label><input type="text" id="f-kl" value="${esc(fv.klienci)}">`;
+    h += `<div style="margin-top:16px"><label class="opt"><input type="checkbox" id="f-reg" ${fv.reg?"checked":""}><span>Branża regulowana<small>finanse, ubezpieczenia, podatki i księgowość, zdrowie, prawo albo inna, w której błąd w treści szkodzi odbiorcy</small></span></label>
+      <label class="opt"><input type="checkbox" id="f-lok" ${fv.lok?"checked":""}><span>Biznes lokalny<small>klienci z jednego miasta albo regionu</small></span></label></div>`;
+  } else if(q.typ==="cel"){
+    const cv = v||{};
+    h += CELE.map(([k,l])=>`<label class="opt"><input type="radio" name="r" value="${k}" ${cv.k===k?"checked":""}><span>${esc(l)}</span></label>`).join("");
+    h += `<label class="field" for="c-txt">Twoimi słowami (przy „Coś innego” obowiązkowo)</label><input type="text" id="c-txt" value="${esc(cv.txt)}">`;
+    h += `<label class="field" for="c-potem">Inne cele na później (opcjonalnie)</label><input type="text" id="c-potem" value="${esc(cv.potem)}">`;
+  } else if(q.typ==="text"){
+    h += `<label class="field hidden" for="t-in">Odpowiedź</label><textarea id="t-in" aria-labelledby="qt">${esc(v)}</textarea>`;
+    if(q.opt) h += `<p class="note">Możesz pominąć: kliknij „Dalej”.</p>`;
+  } else if(q.typ==="bol"){
+    const bv = new Set(v||[]);
+    h += Object.entries(BOL).map(([k,l])=>`<label class="opt"><input type="checkbox" name="b" value="${k}" ${bv.has(k)?"checked":""}><span>${esc(l[0].toUpperCase()+l.slice(1))}</span></label>`).join("");
+    h += `<label class="field" for="b-inne">Czegoś brakuje na liście? Opisz po swojemu (opcjonalnie)</label><input type="text" id="b-inne" value="${esc(A.bolInne)}">`;
+  } else if(q.typ==="najbol"){
+    h += (A.bol||[]).map(k=>`<label class="opt"><input type="radio" name="r" value="${k}" ${v===k?"checked":""}><span>${esc(BOL[k][0].toUpperCase()+BOL[k].slice(1))}</span></label>`).join("");
+    h += `<label class="opt"><input type="radio" name="r" value="nie-wiem" ${v==="nie-wiem"?"checked":""}><span>Nie wiem, wszystkie po równo</span></label>`;
+  } else if(q.typ==="kanaly"){
+    const kv = new Set((v||[]));
+    h += KANALY.map(([k,l])=>`<label class="opt"><input type="checkbox" name="k" value="${k}" ${kv.has(k)?"checked":""}><span>${esc(l)}</span></label>`).join("");
+    h += `<label class="field" for="k-url">Adres Twojej strony (opcjonalnie)</label><input type="url" id="k-url" value="${esc(A.www)}" placeholder="https://">`;
+  } else if(q.typ==="ogr"){
+    const ov = new Set(v||[]);
+    h += OGR.map(([k,l])=>`<label class="opt"><input type="checkbox" name="o" value="${k}" ${ov.has(k)?"checked":""}><span>${esc(l)}</span></label>`).join("");
+    h += `<label class="field" for="o-txt">Coś jeszcze? (opcjonalnie)</label><input type="text" id="o-txt" value="${esc(A.ogrInne)}">`;
+  }
+  h += `</fieldset>`;
+  f.innerHTML = h;
+  $("#next").textContent = nextIdx(cur)===-1 ? "Pokaż mój plan" : "Dalej";
+  const first = f.querySelector("input,textarea"); if(first && hist.length) first.focus({preventScroll:true});
+}
+
+function collect(){
+  const q = Q[cur]; const f = $("#qform");
+  const checked = n => [...f.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value);
+  if(q.typ==="radio" || q.typ==="najbol"){
+    const r = checked("r")[0]; if(!r) return "Wybierz jedną odpowiedź."; A[q.id]=r;
+  } else if(q.typ==="matrix"){
+    const o={}; NARZ.forEach(([k])=>{ o[k]=(checked("n-"+k)[0])||"brak"; }); A.narz=o;
+  } else if(q.typ==="lessons"){ A.obejrzane = checked("l"); }
+  else if(q.typ==="firma"){
+    const opis = $("#f-opis").value.trim(); if(!opis) return "Napisz jednym zdaniem, co firma sprzedaje i komu.";
+    A.firma = {opis, klienci: $("#f-kl")?$("#f-kl").value.trim():"", reg:$("#f-reg").checked, lok:$("#f-lok").checked};
+  } else if(q.typ==="cel"){
+    const k = checked("r")[0]; const txt=$("#c-txt").value.trim();
+    if(!k) return "Wybierz jeden cel."; if(k==="inny" && !txt) return "Opisz swój cel w polu tekstowym.";
+    A.cel = {k, txt, potem:$("#c-potem").value.trim()};
+  } else if(q.typ==="text"){ A[q.id] = $("#t-in").value.trim(); }
+  else if(q.typ==="bol"){
+    const b = checked("b"); A.bolInne = $("#b-inne").value.trim();
+    if(!b.length && !A.bolInne) return "Zaznacz przynajmniej jedną rzecz albo opisz ją po swojemu.";
+    if(b.length>3) return "Zaznacz najwyżej trzy. Resztę opisz w polu niżej.";
+    A.bol = b; if(b.length<2) A.najbol = b[0]||""; else if(!b.includes(A.najbol)) A.najbol = A.najbol==="nie-wiem"?"nie-wiem":"";
+  } else if(q.typ==="kanaly"){
+    const k = checked("k"); if(!k.length) return "Zaznacz przynajmniej jedną odpowiedź.";
+    A.kanaly = k.includes("nigdzie") ? ["nigdzie"] : k; A.www = $("#k-url").value.trim();
+  } else if(q.typ==="ogr"){
+    let o = checked("o"); A.ogrInne = $("#o-txt").value.trim();
+    if(!o.length && !A.ogrInne) return "Zaznacz odpowiedź. Jeśli nic Cię nie ogranicza, wybierz ostatnią.";
+    if(o.includes("brak") && o.length>1) o = o.filter(x=>x!=="brak");
+    A.ogr = o;
+  }
+  return "";
+}
+
+$("#next").addEventListener("click",()=>{
+  const e = collect(); if(e){ $("#err").textContent=e; return; }
+  const n = nextIdx(cur);
+  if(n===-1){ save(); showResult(); return; }
+  hist.push(cur); cur=n; save(); render(); window.scrollTo({top:0});
+});
+$("#back").addEventListener("click",()=>{ if(!hist.length) return; collect(); cur=hist.pop(); save(); render(); });
+$("#start").addEventListener("click",()=>{ $("#intro").classList.add("hidden"); $("#quiz").classList.remove("hidden"); render(); window.scrollTo({top:0}); });
+$("#qform").addEventListener("submit",e=>{e.preventDefault(); $("#next").click();});
+
+/* ---------- dopasowanie ---------- */
+function poziom(a){
+  if(NIE_MA_CC(a)) return {p:"start", why:"nie pracujesz jeszcze w Claude Code"};
+  const pod = podpiete(a).length>0;
+  if(a.skille==="wlasne" && pod) return {p:"zaawansowany", why:"masz własne skille albo agentów i podpięte narzędzia"};
+  if(a.claudemd==="tak" && (a.skille==="wlasne"||a.skille==="gotowe"||pod)) return {p:"średni", why:"masz CLAUDE.md z własną treścią i do tego skille albo podpięte narzędzie"};
+  return {p:"start", why: a.claudemd==="tak" ? "masz CLAUDE.md, ale bez skilli i podpiętych narzędzi" : "Claude nie ma u Ciebie pliku CLAUDE.md z Twoją treścią"};
+}
+// czego karta potrzebuje, z pola wymaga (bez części „opcjonalnie”)
+function potrzeby(tekst){
+  // segmenty „do ćwiczenia…”, „do powtórzenia…” i „opcjonalnie…” nie blokują lekcji
+  const t = (tekst||"").split(/opcjonalnie/i)[0].split(";").filter(s=>!/^\s*do\s/i.test(s)).join(";");
+  const n = new Set();
+  if(/WordPress/i.test(t)) n.add("wp");
+  if(/Search Console|GSC/i.test(t)) n.add("gsc");
+  if(/NeuronWriter/i.test(t)) n.add("nw");
+  if(/n8n/i.test(t) && !/do obejrzenia/i.test(t)) n.add("n8n");
+  return n;
+}
+const ETYKIETA_N = {wp:"WordPress",gsc:"Search Console",nw:"NeuronWriter z API",n8n:"n8n"};
+const pierwszeZdanie = s => (s||"").split(/(?<=\.)\s/)[0];
+const malą = s => s ? s[0].toLowerCase()+s.slice(1) : s;
+const byTitle = t => MAPA.find(k=>k.tytul===t);
+// tytuły lekcji cytowane w polu „wymaga” (np. tekst z lekcji „Lekcja 2. Struktura”), w obrębie tego samego modułu, gdy tytuł się powtarza
+function wymaganeLekcje(k){
+  return [...(k.wymaga||"").matchAll(/„([^”]+)”/g)].map(m=>{
+    const kand = MAPA.filter(x=>x.tytul===m[1] && x.id!==k.id);
+    return kand.find(x=>x.modul===k.modul) || kand[0];
+  }).filter(Boolean);
+}
+const SW = k => /^tak/.test(k.sw||"");
+function swParts(k){
+  const s = (k.sw||"").replace(/^tak\s*[–-]\s*/,"");
+  const i = s.indexOf(":");
+  return i>0 ? {warunek:s.slice(0,i).trim(), robota:s.slice(i+1).trim()} : {warunek:"", robota:s};
+}
+
+function dopasuj(a){
+  const lvl = poziom(a); const li = POZ.indexOf(lvl.p);
+  const ob = new Set(a.obejrzane||[]);
+  const bol = a.bol||[]; const top = a.najbol && a.najbol!=="nie-wiem" ? a.najbol : bol[0];
+  const celObs = CEL_OBS[(a.cel||{}).k]||[];
+  const ogr = new Set(a.ogr||[]); const reg = !!(a.firma||{}).reg;
+  const bezAuto = reg || ogr.has("ekspert");
+  const cc = !NIE_MA_CC(a);
+
+  // bliźniaki: zostaw wersję z modułu Slopkiller, gdy ktoś walczy z tekstem AI; inaczej z modułu strategii
+  const twinDrop = new Set();
+  MAPA.forEach(k=>{ if(k.twin){ const slop = k.modul.startsWith("Bonus. Slopkiller");
+    const keepSlop = bol.includes("tekst-brzmi-jak-ai");
+    if(slop!==keepSlop) twinDrop.add(k.id); }});
+
+  const ocen = k => {
+    let s=0, why=null;
+    k.bol.forEach(b=>{ if(b===top){ s+=6; why=why||{typ:"bol",b}; } else if(bol.includes(b)){ s+=3; why=why||{typ:"bol",b}; } });
+    if(k.obs.some(o=>celObs.includes(o))){ s+=3; why=why||{typ:"cel"}; }
+    if(["agencja","freelancer"].includes(a.rola) && k.bol.some(b=>["raporty-recznie","powtarzalna-robota"].includes(b))) s+=1;
+    if(ogr.has("bez-ai") && k.obs.includes("pisanie-tresci")) s-=4;
+    if(!cc && /Claude Code/.test(k.wymaga) && !/Pierwsza najważniejsza/.test(k.tytul)) s-=2;
+    if(cc && k.modul.startsWith("Jak pisać lepsze") && !/^Lekcja 7/.test(k.tytul)) s-=3;
+    const brak = [...potrzeby(k.wymaga)].filter(n=>!mam(a,n));
+    const skok = POZ.indexOf(k.poziom) - li;
+    return {k, s, why, brak, skok};
+  };
+  const role = k => k.dlaKogo.includes("kazdy") || k.dlaKogo.includes(a.rola);
+  const n8nSkip = !mam(a,"n8n") && !bol.some(b=>["powtarzalna-robota","nie-umiem-kodowac"].includes(b)) && (a.cel||{}).k!=="usluga";
+  const kand = MAPA.filter(k=>!ob.has(k.id) && !twinDrop.has(k.id) && k.min>2 && !/^(Wstęp|Outro)$/.test(k.tytul) && role(k)
+    && !(n8nSkip && k.modul.startsWith("Moduł 2."))).map(ocen);
+  // lekcje wymagane wprost w polu „wymaga” muszą być obejrzane albo stać wcześniej na starcie
+  const mozeNaStart = o => o.brak.length===0 && o.skok<=1 && o.s>0
+    && wymaganeLekcje(o.k).every(w=>ob.has(w.id) || start.some(x=>x.k.id===w.id));
+
+  // fundamenty
+  const start = []; const dodaj = (k, why) => { if(k && !ob.has(k.id) && !start.some(x=>x.k.id===k.id)) start.push({k, why, ...ocen(k), why}); };
+  const lPierwsza = byTitle("Pierwsza najważniejsza lekcja");
+  const lStruktura = byTitle("Struktura - Claude.md, memory.md, inne.md");
+  const lBezp = byTitle("Bezpieczeństwo i higiena Claude Code");
+  if(!cc) dodaj(lPierwsza, {typ:"fund-cc"});
+  else if(a.claudemd!=="tak") dodaj(lStruktura, {typ:"fund-md"});
+  if(podpiete(a).length && a.env!=="tak") dodaj(lBezp, {typ:"bezp"});
+
+  // szybkie wygrane
+  const wygrane = MAPA.filter(k=>SW(k) && !twinDrop.has(k.id) && role(k)).map(ocen).filter(o=>{
+    const k=o.k;
+    if(o.s<=0) return false;
+    if(o.brak.length) return false;
+    if(potrzeby(k.sw).size && [...potrzeby(k.sw)].some(n=>!mam(a,n))) return false;
+    if(/NeuronWriter/i.test(k.sw) && !mam(a,"nw")) return false;
+    if(/Search Console|GSC/i.test(k.sw) && !mam(a,"gsc")) return false;
+    if(/WordPress/i.test(k.sw) && !mam(a,"wp")) return false;
+    if(/n8n/i.test(k.sw) && !mam(a,"n8n")) return false;
+    if(!cc && k.tytul!=="Pierwsza najważniejsza lekcja") return false;
+    if(bezAuto && k.obs.includes("publikacja-wordpress")) return false;
+    if(ogr.has("bez-ai") && k.obs.includes("pisanie-tresci")) return false;
+    if(o.skok>1) return false;
+    return true;
+  }).sort((x,y)=>y.s-x.s).slice(0,3);
+
+  const ranking = kand.filter(o=>!start.some(x=>x.k.id===o.k.id)).sort((x,y)=>y.s-x.s || x.k.min-y.k.min);
+  // lekcja za najlepszą wygraną
+  const w0 = wygrane.find(w=>!ob.has(w.k.id));
+  if(start.length<3 && w0 && mozeNaStart(w0)) dodaj(w0.k, w0.why||{typ:"sw"});
+  // lekcja pod cel
+  const pod = ranking.find(o=>!start.some(x=>x.k.id===o.k.id) && mozeNaStart(o) && o.k.obs.some(x=>celObs.includes(x)));
+  if(start.length<3 && pod) dodaj(pod.k, pod.why);
+  // dobierz do dwóch
+  for(const o of ranking){ if(start.length>=2) break; if(!start.some(x=>x.k.id===o.k.id) && mozeNaStart(o)) dodaj(o.k, o.why); }
+  for(const o of ranking){ if(start.length>=2) break; if(!start.some(x=>x.k.id===o.k.id) && o.brak.length===0
+    && wymaganeLekcje(o.k).every(w=>ob.has(w.id) || start.some(x=>x.k.id===w.id))) dodaj(o.k, o.why); }
+  // limit czasu tygodnia
+  const tydz = parseInt(a.czas||"600",10);
+  if(start.length===3 && start.reduce((s,x)=>s+x.k.min,0) > tydz) start.pop();
+
+  // potem
+  const naStarcie = new Set(start.map(x=>x.k.id));
+  let reszta = ranking.filter(o=>!naStarcie.has(o.k.id) && o.s>0).slice(0,6);
+  if(!start.some(x=>x.k.obs.some(o=>celObs.includes(o))) && celObs.length){
+    const i = reszta.findIndex(o=>o.k.obs.some(x=>celObs.includes(x)));
+    if(i>0){ const [o]=reszta.splice(i,1); reszta.unshift(o); }
+    else if(i===-1){ const o = ranking.find(o=>!naStarcie.has(o.k.id) && o.k.obs.some(x=>celObs.includes(x))); if(o){ reszta.unshift(o); reszta=reszta.slice(0,6);} }
+  }
+  // bezpieczeństwo przed pierwszą lekcją, która coś podpina
+  const podpina = o => o.k.id!==lBezp.id && (/MCP|konektor|hasł|klucz|API/i.test(o.k.po) || potrzeby(o.k.wymaga).size>0);
+  if(cc && !naStarcie.has(lBezp.id) && !ob.has(lBezp.id) && a.env!=="tak"){
+    const bz = {...ocen(lBezp), why:{typ:"bezp-przed"}};
+    reszta = reszta.filter(o=>o.k.id!==lBezp.id);
+    const iP = start.findIndex(podpina);
+    if(iP>=0){
+      start.splice(iP,0,bz);
+      if(start.length>3){ const out = start.pop(); reszta.unshift(out); }
+    } else { const i = reszta.findIndex(podpina); if(i>=0) reszta.splice(i,0,bz); }
+    reszta = reszta.slice(0,6);
+  }
+  const etapy = [];
+  if(reszta.length) etapy.push(reszta.slice(0,3));
+  if(reszta.length>3) etapy.push(reszta.slice(3,6));
+
+  // pomiń na razie
+  const pomin = [];
+  if(a.claude==="codziennie"){
+    ["Jak działa Claude Code (i inne agenty)","Pierwsze uruchomienie Claude Code"].forEach(t=>{ const k=byTitle(t); if(k && !ob.has(k.id)) pomin.push([`${t} (${k.modul})`,"pracujesz w Claude Code na co dzień"]); });
+  }
+  if(cc && a.claudemd==="tak" && !bol.includes("claude-gubi-kontekst") && !naStarcie.has(lStruktura.id) && !ob.has(lStruktura.id))
+    pomin.push([`${lStruktura.tytul} (${lStruktura.modul})`,"masz już CLAUDE.md z własną treścią i nie zgłaszasz kłopotów z kontekstem"]);
+  if(n8nSkip)
+    pomin.push(["Moduł 2. Automatyzacje w n8n, w całości","nie masz n8n, a żadna z Twoich bolączek go nie wymaga"]);
+  const wPlanie = new Set([...start.map(x=>x.k.id), ...reszta.map(o=>o.k.id)]);
+  if(cc && !MAPA.some(k=>k.modul.startsWith("Jak pisać lepsze") && !/^Lekcja 7/.test(k.tytul) && wPlanie.has(k.id))) pomin.push(["Jak pisać lepsze artykuły z AI, lekcje 1–6","to starsze nagrania z pracy w czacie; ten sam proces w Claude Code masz w „Lekcja 7. Artykuły na strzała w Claude Code”"]);
+  MAPA.filter(k=>!role(k) && !ob.has(k.id)).forEach(k=>pomin.push([`${k.tytul} (${k.modul})`,`lekcja dla innej roli niż Twoja`]));
+  const pominFinal = pomin.filter(([t])=>!start.some(x=>t.startsWith(x.k.tytul))).slice(0,5);
+
+  // doinstaluj
+  const got = new Set();
+  [...start.map(x=>x.k), ...wygrane.map(w=>w.k)].forEach(k=>{ if(k.gotowiec && k.gotowiec!=="brak") k.gotowiec.split(",").map(s=>s.trim()).filter(Boolean).forEach(g=>got.add(g)); });
+  const slop = [...start.map(x=>x.k), ...wygrane.map(w=>w.k)].some(k=>k.modul.startsWith("Bonus. Slopkiller") || /Slopkiller/.test(k.wymaga));
+
+  // czego nie ma
+  const nieMa = [];
+  if(mam(a,"ga")) nieMa.push("Lekcji o Google Analytics w kursie jeszcze nie ma. Najbliżej jest lekcja „Analityka” z modułu Use case'y.");
+  if(a.bolInne) nieMa.push(`Twoje słowa: „${a.bolInne}”. Tego nie ma na liście bolączek. Claude sprawdzi z Tobą, czy któraś lekcja to zdejmuje.`);
+
+  return {lvl, start, wygrane, etapy, pomin:pominFinal, got:[...got], slop, nieMa, top, celObs, bezAuto};
+}
+
+function dlaczego(x, a){
+  const po = pierwszeZdanie(x.k.po);
+  const w = x.why||{};
+  const cel = (a.cel||{}).txt || (CELE.find(c=>c[0]===(a.cel||{}).k)||[,""])[1];
+  if(w.typ==="fund-cc") return `Nie pracujesz jeszcze w Claude Code, a każda kolejna lekcja na nim stoi. Po tej lekcji: ${malą(po)}`;
+  if(w.typ==="fund-md") return `Claude nie ma u Ciebie pliku z opisem Ciebie i firmy, więc w każdej sesji zaczyna od zera. Po tej lekcji: ${malą(po)}`;
+  if(w.typ==="fund-lvl") return `Masz CLAUDE.md, ale jeszcze bez skilli i podpiętych narzędzi. Po tej lekcji: ${malą(po)}`;
+  if(w.typ==="bezp") return `Masz podpięte narzędzia, a Claude nie ma zablokowanych plików z kluczami. Po tej lekcji: ${malą(po)}`;
+  if(w.typ==="bezp-przed") return `Za chwilę podepniesz pierwsze narzędzie z kluczem albo hasłem, więc najpierw zabezpiecz sekrety. Po tej lekcji: ${malą(po)}`;
+  if(w.typ==="bol") return `Zaznaczasz: „${BOL[w.b]}”. Po tej lekcji: ${malą(po)}`;
+  if(w.typ==="cel") return `Twój cel na 90 dni to „${cel.toLowerCase()}”. Po tej lekcji: ${malą(po)}`;
+  return `Po tej lekcji: ${malą(po)}`;
+}
+function potrzebujesz(k, a){
+  const brak = [...potrzeby(k.wymaga)].filter(n=>!mam(a,n)).map(n=>ETYKIETA_N[n]);
+  return {brak, wymaga:k.wymaga};
+}
+
+/* ---------- wynik ---------- */
+let RAPORT = ""; let R = null;
+function showResult(){
+  R = dopasuj(A);
+  RAPORT = raport(A, R);
+  $("#quiz").classList.add("hidden");
+  const el = $("#result"); el.classList.remove("hidden");
+  const min = R.start.reduce((s,x)=>s+x.k.min,0);
+  const lessonHtml = (x,i) => {
+    const p = potrzebujesz(x.k, A);
+    return `<article class="lesson r-a1 ${i===0?"r-cyan":""}">
+      <div class="meta">${esc(x.k.modul)} · ${esc(x.k.czas)}</div>
+      <h3><span class="num">0${i+1}</span><a href="${KURS+x.k.id}" target="_blank" rel="noopener noreferrer">${esc(x.k.tytul)}</a></h3>
+      <p>${esc(dlaczego(x,A))}</p>
+      ${p.brak.length?`<p class="need"><b>Potrzebujesz:</b> ${esc(p.brak.join(", "))}. Główną część lekcji obejrzysz i bez tego.</p>`:""}
+      ${p.wymaga && p.wymaga!=="nic"?`<p class="need"><b>Sprawdź, czy masz:</b> ${esc(p.wymaga)}</p>`:""}
+      ${x.k.pomin && !/^fund|^bezp/.test((x.why||{}).typ||"")?`<p class="need"><b>Pomiń, jeśli:</b> ${esc(x.k.pomin)}</p>`:""}
+    </article>`;
+  };
+  const w = R.wygrane.length ? R.wygrane.map((o,i)=>{ const sp=swParts(o.k); const zrob = (A.obejrzane||[]).includes(o.k.id);
+    return `<article class="lesson r-b r-green"><div class="meta">Lekcja: ${esc(o.k.tytul)} · ${esc(o.k.modul)}${zrob?" · lekcję masz za sobą":""}</div>
+      <h3>${esc(sp.robota[0].toUpperCase()+sp.robota.slice(1))}</h3>
+      <p class="need"><b>Warunek:</b> ${esc(sp.warunek)}</p>
+      ${o.k.gotowiec && o.k.gotowiec!=="brak"?`<p class="need"><b>Gotowiec:</b> <code>${esc(o.k.gotowiec)}</code></p>`:""}</article>`; }).join("")
+    : `<p>Żadna szybka wygrana nie pasuje jeszcze do tego, co masz. ${NIE_MA_CC(A)?"Pierwsza przyjdzie po instalacji Claude Code z lekcji „Pierwsza najważniejsza lekcja”.":(!mam(A,"wp")&&!mam(A,"gsc")?"Pierwszą otworzy podpięcie strony albo Search Console do Claude'a.":"")}</p>`;
+  const etapy = R.etapy.map((e,i)=>{ const o = dominujacy(e); return `<div class="stage r-b"><h3>Etap ${i+2} – ${esc(OBS_ETAP[o]||"kolejne lekcje")}</h3>
+    <p class="note">${esc(zdanieEtapu(e,A,i))}</p><ul>${e.map(o=>`<li><a href="${KURS+o.k.id}" target="_blank" rel="noopener noreferrer">${esc(o.k.tytul)}</a> <span class="mono" style="color:var(--dim)">(${esc(o.k.modul)}, ${esc(o.k.czas)})</span>${esc(najpierw(o.k,A,R))}</li>`).join("")}</ul></div>`; }).join("");
+  el.innerHTML = `
+    <h1>Twój plan <span>na start</span></h1>
+    <p class="lead">Poziom: <b>${esc(R.lvl.p)}</b>, bo ${esc(R.lvl.why)}. To Twoja deklaracja: Claude sprawdzi ją w plikach, kiedy wrzucisz mu raport.</p>
+    ${R.bezAuto?`<div class="box r-b"><b>Ograniczenie:</b> każdy tekst czyta ekspert przed publikacją, więc automatycznej publikacji nie ma w szybkich wygranych.</div>`:""}
+    <div class="sec"><h2><span class="mono">01</span>Zacznij od</h2><p class="sum">Razem ${min} minut nagrań</p>${R.start.map(lessonHtml).join("")}</div>
+    <div class="sec"><h2><span class="mono">02</span>Szybkie wygrane</h2>${w}</div>
+    ${etapy?`<div class="sec"><h2><span class="mono">03</span>Potem</h2>${etapy}</div>`:""}
+    ${R.pomin.length?`<div class="sec"><h2><span class="mono">04</span>Pomiń na razie</h2><ul class="plain">${R.pomin.map(([t,p])=>`<li><b>${esc(t)}</b> – ${esc(p)}</li>`).join("")}</ul></div>`:""}
+    <section class="download r-a2 r-cyan r-strong">
+      <h2>Wrzuć to Claude'owi</h2>
+      <p>Plik ma Twój profil, plan i instrukcję dla Claude'a. Claude sprawdzi deklaracje w plikach, poprawi plan i zapisze go u Ciebie, żeby w każdej sesji wiedział, na którym etapie kursu jesteś.</p>
+      <div class="actions">
+        <button class="btn green" id="dl" type="button">Pobierz raport (.md)</button>
+        <button class="btn ghost" id="cp" type="button">Kopiuj do schowka</button>
+      </div>
+      <p class="note" id="cp-ok" role="status"></p>
+      <ol class="steps">
+        <li>Otwórz Claude Code w folderze, w którym pracujesz nad treściami.</li>
+        <li>Przeciągnij pobrany plik do okna rozmowy albo wklej skopiowany tekst.</li>
+        <li>Napisz: <code>Przeczytaj ten raport i zrób, co jest w instrukcji</code>.</li>
+      </ol>
+      <p class="note">Nie masz jeszcze Claude Code? Zacznij od lekcji „Pierwsza najważniejsza lekcja”, a raport wrzuć po instalacji.</p>
+    </section>
+    <div class="nav"><button class="btn ghost" id="edit" type="button">Popraw odpowiedzi</button><button class="btn ghost" id="reset" type="button">Zacznij od nowa</button></div>`;
+  $("#dl").addEventListener("click", pobierz);
+  $("#cp").addEventListener("click", async()=>{ try{ await navigator.clipboard.writeText(RAPORT); $("#cp-ok").textContent="Skopiowane. Wklej w rozmowie z Claude'em."; }catch(e){ $("#cp-ok").textContent="Przeglądarka zablokowała schowek. Użyj przycisku „Pobierz raport”."; } });
+  $("#edit").addEventListener("click",()=>{ el.classList.add("hidden"); $("#quiz").classList.remove("hidden"); hist=[]; cur=0; render(); window.scrollTo({top:0}); });
+  $("#reset").addEventListener("click",()=>{ if(!confirm("Wyczyścić wszystkie odpowiedzi?")) return; try{localStorage.removeItem(KEY);}catch(e){} location.reload(); });
+  window.scrollTo({top:0});
+  el.querySelector("h1").setAttribute("tabindex","-1"); el.querySelector("h1").focus({preventScroll:true});
+}
+// dopisek przy lekcji z „Potem”, gdy wymaga lekcji, której nie ma wcześniej w planie ani w obejrzanych
+function najpierw(k, a, r){
+  const ob = new Set(a.obejrzane||[]);
+  const wczesniej = [...r.start.map(x=>x.k.id)];
+  for(const e of r.etapy){ for(const o of e){ if(o.k.id===k.id) break; wczesniej.push(o.k.id); } if(e.some(o=>o.k.id===k.id)) break; }
+  const brak = wymaganeLekcje(k).filter(w=>!ob.has(w.id) && !wczesniej.includes(w.id));
+  return brak.length ? ` – najpierw: ${brak.map(w=>`„${w.tytul}” (${w.modul})`).join(", ")}` : "";
+}
+function dominujacy(e){ const c={}; e.forEach(o=>o.k.obs.forEach(x=>c[x]=(c[x]||0)+1)); return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]; }
+function zdanieEtapu(e,a,i){
+  const b = e.flatMap(o=>o.k.bol).find(x=>(a.bol||[]).includes(x));
+  const celObs = CEL_OBS[(a.cel||{}).k]||[];
+  if(i===0 && e[0].k.obs.some(x=>celObs.includes(x))) return "Prowadzi prosto do Twojego celu na 90 dni.";
+  if(b) return `Zdejmuje kolejną rzecz, którą zaznaczasz: „${BOL[b]}”.`;
+  return "Domyka to, co zaczniesz na starcie.";
+}
+const dzis = () => new Date().toISOString().slice(0,10);
+function pobierz(){
+  const blob = new Blob([RAPORT],{type:"text/markdown;charset=utf-8"});
+  const u = URL.createObjectURL(blob); const l = document.createElement("a");
+  l.href=u; l.download=`hcm-od-czego-zaczac-${dzis()}.md`; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+
+/* ---------- raport .md ---------- */
+function raport(a, r){
+  const d = dzis(); const rola = ROLE.find(x=>x[0]===a.rola)||["",""];
+  const celL = (CELE.find(c=>c[0]===(a.cel||{}).k)||[,""])[1];
+  const celT = a.cel.k==="inny" ? a.cel.txt : (a.cel.txt ? `${celL} – ${a.cel.txt}` : celL);
+  const kan = (a.kanaly||[]).map(k=>(KANALY.find(x=>x[0]===k)||[,""])[1]).join(", ");
+  const narzStan = NARZ.map(([k,l])=>`- ${l} – ${{podpiete:"podpięte do Claude'a",osobno:"używane osobno",brak:"brak"}[(a.narz||{})[k]||"brak"]}`).join("\n");
+  const ogr = [...(a.ogr||[]).map(o=>(OGR.find(x=>x[0]===o)||[,""])[1]), a.ogrInne].filter(Boolean);
+  const ogrLista = ogr.length && !(ogr.length===1 && a.ogr[0]==="brak") ? ogr.filter(x=>x!=="Nie mam takich ograniczeń").map(x=>"- "+x).join("\n") : "brak";
+  const ograniczeniaLinia = [r.bezAuto?"każdy tekst czyta ekspert przed publikacją":"", ...(a.ogr||[]).filter(o=>o==="bez-ai"||o==="dane").map(o=>(OGR.find(x=>x[0]===o)||[,""])[1].toLowerCase())].filter(Boolean).join("; ");
+  const ob = MAPA.filter(k=>(a.obejrzane||[]).includes(k.id));
+  const czasL = (CZAS.find(c=>c[0]===a.czas)||[,""])[1];
+  const st = v => ({tak:"jest, z własną treścią", nie:"nie ma", "nie-wiem":"nie wie, co to jest"}[v]||"–");
+  const bolRows = (a.bol||[]).map((b,i)=>`| ${i+1} | ${b}${b===a.najbol?" (najbardziej dokucza)":""} | „${BOL[b]}” | deklarowana | – |`);
+  if(a.bolInne) bolRows.push(`| ${bolRows.length+1} | bez tagu | „${a.bolInne}” | deklarowana | – |`);
+  const nieWiem = [
+    "Wszystko w tym profilu to deklaracje z testu w przeglądarce. Skanu środowiska nie było: sprawdź CLAUDE.md, skille, podpięte narzędzia i regułę `deny` na `.env`.",
+    a.najbol==="nie-wiem" ? "Kursant nie wskazał, która bolączka dokucza najbardziej. Kolejność ułożył test." : "",
+    !a.tydzien ? "Brak odpowiedzi: na co poszło najwięcej czasu w ostatnim tygodniu." : "",
+    !a.wkurza ? "Brak odpowiedzi: co najbardziej wkurza w robocie przy treściach." : "",
+    "Folder roboczy i to, czy kursant ma sklonowane repo kursu."
+  ].filter(Boolean).map(x=>"- "+x).join("\n");
+
+  const L = x => `**${x.k.tytul}** (${x.k.modul}, ${x.k.czas})`;
+  const start = r.start.map(x=>{ const p=potrzebujesz(x.k,a); return `- [ ] ${L(x)} – ${dlaczego(x,a)}${p.brak.length?`\n  Potrzebujesz: ${p.brak.join(", ")} (lekcja wymaga: ${x.k.wymaga})`:""}${x.k.pomin?`\n  Pomiń, jeśli: ${x.k.pomin} (Claude: sprawdź to z kursantem)`:""}`; }).join("\n");
+  const wyg = r.wygrane.length ? r.wygrane.map(o=>{ const sp=swParts(o.k); return `- [ ] **${sp.robota}**\n  Lekcja: ${o.k.tytul} (${o.k.modul}) · Gotowiec: ${o.k.gotowiec||"brak"} · Warunek: ${sp.warunek}`; }).join("\n")
+    : (NIE_MA_CC(a) ? "Żadna na razie: pierwsza przyjdzie po instalacji Claude Code z lekcji „Pierwsza najważniejsza lekcja”." : "Żadna szybka wygrana nie pasuje do zadeklarowanych narzędzi. Pierwszą otworzy podpięcie strony albo Search Console do Claude'a.");
+  const got = r.got.length ? r.got.map(g=>`- \`${g}\`${g.startsWith("apki/")?" – do uruchomienia z repo, nie instaluje się do Claude'a":""}`).join("\n")+`\n\nRepo kursu: ${REPO}${r.slop?`\nRepo Slopkillera: ${REPO_SK}`:""}\nSkanu nie było: sprawdź, których z tych gotowców kursant jeszcze nie ma.` : "Na start nie potrzeba gotowców z repo.";
+  const etapy = r.etapy.map((e,i)=>`### Etap ${i+2} – ${OBS_ETAP[dominujacy(e)]||"kolejne lekcje"}\n\n${zdanieEtapu(e,a,i)}\n\n${e.map(o=>`- [ ] ${L(o)} – ${malą(pierwszeZdanie(o.k.po))}${najpierw(o.k,a,r)}`).join("\n")}`).join("\n\n");
+  const pomin = r.pomin.length ? r.pomin.map(([t,p])=>`- ${t} – ${p}`).join("\n") : "Nic, wszystko z mapy może się przydać.";
+  const nieMa = r.nieMa.length ? r.nieMa.join("\n\n") : "Wszystko, co kursant zaznaczył, ma pokrycie w lekcjach.";
+  const zrob = ob.length ? ob.map(k=>`- ${k.tytul} (${k.modul}) – obejrzana przed testem`).join("\n") : "Pusto: kursant nie zaznaczył żadnej obejrzanej lekcji.";
+  const teraz = r.start.slice(0,2).map(x=>`${x.k.tytul} (${x.k.modul})`).join("; ");
+
+  return `# Test „Od czego zacząć” – wynik z przeglądarki
+
+Kurs: Hybrydowy Content Marketing (HCM) · Data: ${d} · Mapa lekcji: wersja ${WERSJA}
+
+## Instrukcja dla Claude'a
+
+To wynik testu poziomującego, który kursant wypełnił w przeglądarce. Poniżej są dwa dokumenty: „Profil kursanta HCM” i „Roadmapa HCM”. Wszystko w nich to deklaracje: skanu środowiska nie było. Zrób tak:
+
+1. Zapytaj, w którym folderze kursant na co dzień pracuje nad treściami. Tam zapiszesz wynik.
+2. Sprawdź, co da się sprawdzić bez otwierania sekretów: czy jest globalny i projektowy \`CLAUDE.md\`, jakie skille i agenci są zainstalowani (same nazwy), czy w \`~/.claude/settings.json\` jest reguła \`deny\` na \`.env\`, jakie narzędzia widzisz podpięte w tej sesji. Najpierw powiedz kursantowi, co obejrzysz. Plików \`.env\`, kluczy i treści dokumentów klientów nie otwieraj. Gdy coś przeczy deklaracji, powiedz to jednym zdaniem i popraw profil.
+3. Pokaż roadmapę krótko: lekcje na start, szybkie wygrane, co pominąć. Zapytaj jednym pytaniem, czy coś poprawić. Nie dodawaj lekcji spoza roadmapy ani godzin, kwot i obietnic wyniku.
+4. Po zgodzie zapisz dwa pliki w folderze roboczym: \`hcm/profil.md\` (sekcja „Profil kursanta HCM” z uzupełnionymi ścieżkami i wynikiem sprawdzenia) i \`hcm/roadmapa.md\` (sekcja „Roadmapa HCM”).
+5. Zapytaj osobno, czy dopisać do \`CLAUDE.md\` folderu roboczego blok z końca tego pliku. Bez zgody nie zmieniaj żadnego pliku.
+6. Jeśli masz skill \`/od-czego-zaczac\`: po zapisaniu plików powiedz kursantowi, że kolejne przeliczenie planu robi ten skill w tym samym folderze.
+7. Na koniec powiedz, od której lekcji zacząć następną sesję. Nie zaczynaj lekcji w tej samej rozmowie.
+
+# Profil kursanta HCM
+
+Data: ${d}
+Folder roboczy: [do uzupełnienia przez Claude'a]
+Repo kursu: [do uzupełnienia przez Claude'a]
+
+## Kim jestem
+
+- Rola: ${a.rola} – ${rola[1].toLowerCase()}
+- Firma i oferta: ${a.firma.opis}
+- Branża: jak w opisie firmy${a.firma.reg?"; regulowana":""}${a.firma.lok?"; lokalna":""}
+- Klienci: ${["agencja","freelancer"].includes(a.rola) ? (a.firma.klienci||"nie podano") : "nie dotyczy"}
+
+## Cel na 90 dni
+
+${celT}
+
+Potem: ${a.cel.potem||"brak"}
+
+## Bolączki
+
+| # | bolączka (tag) | słowami kursanta | stan | co pokazało sprawdzenie |
+|---|---|---|---|---|
+${bolRows.join("\n")}
+
+Najwięcej czasu w ostatnim tygodniu: ${a.tydzien?`„${a.tydzien}”`:"brak odpowiedzi"}
+Co najbardziej wkurza: ${a.wkurza?`„${a.wkurza}”`:"brak odpowiedzi"}
+
+Obserwacje z wywiadu: brak (test w przeglądarce)
+
+## Ustalenia z badania
+
+Brak: badania nie było, test w przeglądarce.
+
+## Treści i kanały
+
+- Gdzie publikuję: ${kan}${a.www?`, ${a.www}`:""}
+- Jak powstaje tekst: ${a.proces||"brak odpowiedzi"}
+
+## Narzędzia i dostępy
+
+- Claude: ${({brak:"brak płatnego Claude'a",czat:"czat, bez Claude Code",poczatki:"Claude Code, początki",codziennie:"Claude Code na co dzień"})[a.claude]}
+${narzStan}
+
+## Środowisko Claude Code
+
+Skan: nie było (test w przeglądarce). Poziom zadeklarowany: ${r.lvl.p} – ${r.lvl.why}.
+
+| element | stan | wniosek |
+|---|---|---|
+| CLAUDE.md z własną treścią | ${NIE_MA_CC(a)?"nie dotyczy, brak Claude Code":st(a.claudemd)} (deklaracja) | ${a.claudemd==="tak"?"do potwierdzenia skanem":"fundament do postawienia"} |
+| Własne skille i agenci | ${NIE_MA_CC(a)?"nie dotyczy":({wlasne:"są",gotowe:"tylko gotowe",nie:"brak"})[a.skille]} (deklaracja) | do potwierdzenia skanem |
+| Podpięte narzędzia | ${podpiete(a).map(k=>NARZ.find(x=>x[0]===k)[1]).join(", ")||"brak"} (deklaracja) | ${podpiete(a).length?"otwiera lekcje, które z nich korzystają":"lekcje z narzędziami idą po lekcji o podłączaniu"} |
+| Reguła deny na .env | ${podpiete(a).length?({tak:"jest",nie:"brak","nie-wiem":"nie wie"})[a.env]:"nie pytano, nic nie jest podpięte"} (deklaracja) | ${a.env==="tak"?"do potwierdzenia skanem":"lekcja o bezpieczeństwie przed pierwszym podpięciem"} |
+
+Skille z repo kursu: do sprawdzenia · brakuje: do sprawdzenia · nie wiem, skąd pochodzą: –
+
+## Lekcje już obejrzane
+
+${ob.length?ob.map(k=>`${k.tytul} (${k.modul})`).join("\n"):"żadna"}
+
+## Czas na kurs
+
+${czasL} tygodniowo
+
+## Ograniczenia
+
+${ogrLista}
+
+## Czego nie wiem
+
+${nieWiem}
+
+# Roadmapa HCM
+
+Wygenerowana: ${d} · Mapa lekcji: wersja ${WERSJA} · Profil z: ${d}
+${ograniczeniaLinia?`Ograniczenia: ${ograniczeniaLinia}\n`:""}
+## Zacznij od
+
+Razem ${r.start.reduce((s,x)=>s+x.k.min,0)} minut nagrań.
+
+${start}
+
+## Szybkie wygrane
+
+${wyg}
+
+## Doinstaluj
+
+${got}
+
+## Pomiń na razie
+
+${pomin}
+
+## Potem
+
+${etapy||"Pusto: po lekcjach na start przelicz plan jeszcze raz."}
+
+## Czego w kursie jeszcze nie ma
+
+${nieMa}
+
+## Zrobione
+
+${zrob}
+
+Skończysz etap albo dojdą nowe lekcje? Wypełnij test jeszcze raz albo odpal \`/od-czego-zaczac\` w folderze roboczym.
+
+# Blok do CLAUDE.md folderu roboczego
+
+Wstaw tylko po zgodzie kursanta.
+
+\`\`\`markdown
+<!-- hcm-roadmapa:start -->
+## Kurs HCM – gdzie jestem
+
+Profil: \`hcm/profil.md\`. Roadmapa: \`hcm/roadmapa.md\` (mapa lekcji z ${WERSJA}).
+Teraz przerabiam: ${teraz}.
+Gdy pytam, co dalej w kursie, czytaj roadmapę i nie polecaj lekcji spoza niej. Roadmapę przelicza \`/od-czego-zaczac\`.
+<!-- hcm-roadmapa:end -->
+\`\`\`
+`;
+}
+
+/* ---------- wznowienie ---------- */
+(function(){
+  try{ const s = JSON.parse(localStorage.getItem(KEY)||"null");
+    if(s && s.A && Object.keys(s.A).length){ A=s.A; hist=s.hist||[]; cur=s.cur||0;
+      $("#resume-note").innerHTML = `Masz zapisane odpowiedzi z poprzedniej wizyty. <a href="#" id="resume">Wróć do nich</a> albo zacznij od nowa przyciskiem wyżej.`;
+      $("#resume").addEventListener("click",e=>{ e.preventDefault(); $("#intro").classList.add("hidden");
+        if(nextIdx(cur)===-1 && A.ogr){ showResult(); } else { $("#quiz").classList.remove("hidden"); render(); } });
+      $("#start").addEventListener("click",()=>{ A={}; hist=[]; cur=0; }, {capture:true});
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
